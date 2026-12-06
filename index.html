@@ -681,7 +681,7 @@ const SITE = {
   projects: [
 
     {
-      id: 'stylishrevenge', order: 1, cat: 'unreal', live: true, title: 'Stylish : REVENGE', images: [
+      id: 'stylishrevenge', order: 8, cat: 'unreal', live: true, title: 'Stylish : REVENGE', images: [
         'images/revenge0.png',
         'images/revenge1.png',
         'images/revenge2.png',
@@ -992,17 +992,73 @@ const SITE = {
     },
 
     {
-      id: 'research0', order: 3, cat: 'research', title: 'Steam Platinum 게임군 변화 연구', images: [
+      id: 'research0', order: 1, cat: 'research', title: '[한국게임학회 2026 추계학술대회]', images: [
         'images/research0.png'
-      ], engine: '논문', status: '연구 완료',
+      ], engine: '한국게임학회', status: '우수발표 논문 수상',
       details: [
         {
           type: "heading",
-          text: "연구 완료 · 심사 결과 대기"
+          text: "연구 개요"
         },
         {
           type: "text",
-          text: "Steam 연말 매출 상위 Platinum 게임군의 구성 변화 : 2016~2025년 10개 특성에 대한 탐색적 내용분석"
+          text: "논문: Steam Platinum 등재 게임의 출시 후 콘텐츠 추가 유형 분석 — 2016~2025년 공개 업데이트 기록을 중심으로\n학회: 2026 한국게임학회 추계 학술발표대회\n수상: 우수발표논문상\n제1저자: 하성욱\n교신저자: 양혜지"
+        },
+        {
+          type: "heading",
+          text: "연구 배경"
+        },
+        {
+          type: "text",
+          text: "출시 후 업데이트는 게임 콘텐츠의 구성과 이용 조건을 변경하는 개발·운영 활동이다.\n\n업데이트의 시행 여부만을 집계하면 새로운 임무, 조작 가능한 캐릭터, 기능성 장비 및 게임 모드의 추가가 동일한 값으로 처리된다. 이에 따라 콘텐츠 추가의 내용 구성을 분석하려면 추가 여부와 추가 유형을 구분하고, 하나의 업데이트에 복수 유형이 포함되는지를 확인해야 한다.\n\n분석 대상은 Steam의 연말 매출 상위 등급인 Top Sellers Platinum 등재 사례이다."
+        },
+        {
+          type: "heading",
+          text: "연구 질문"
+        },
+        {
+          type: "text",
+          text: "1. 업데이트 기록에서 확인되는 콘텐츠 추가 유형과 유형 조합의 분포는 어떠한가?\n2. 멀티플레이 지원 여부와 반복 등재 여부에 따라 유형 분포는 어떻게 다른가?"
+        },
+        {
+          type: "heading",
+          text: "연구 방법"
+        },
+        {
+          type: "text",
+          text: "대상: 2016~2025년 Steam Top Sellers Platinum (연도별 12개, 120개 게임-연도, 59개 게임)\n자료: 콘텐츠 추가가 확인된 115개 사례에서 업데이트 1건씩 선정, 공식 공지·패치노트를 근거로 판정\n분석: 변경 대상에 따라 3개 유형으로 복수 코딩 후 유형별 확인율과 조합 빈도 산출"
+        },
+        {
+          type: "heading",
+          text: "콘텐츠 추가 유형 분류"
+        },
+        {
+          type: "text",
+          text: "A. 공간·활동·서사 — 신규 맵·지역, 임무·캠페인·서사, 새로운 적·보스\nB. 행위자·도구 — 플레이어가 조작하거나 사용하는 신규 캐릭터·직업·진영, 무기·장비\nC. 모드·선택 규칙 — 신규 게임 모드·난도, 승리 조건 등 규칙 선택지\n\n외형만 바뀐 스킨, 단순 수치 조정, 오류 수정, 편의성 개선은 제외했습니다."
+        },
+        {
+          type: "heading",
+          text: "주요 결과"
+        },
+        {
+          type: "text",
+          text: "• 유형별 확인율: 공간·활동·서사 83.5%, 행위자·도구 78.3%, 모드·선택 규칙 33.9%\n\n• 업데이트의 75.7%가 두 유형 이상을 함께 추가했으며, 가장 많은 조합은 '공간·활동·서사 + 행위자·도구'(44.3%)였습니다.\n\n• 분석 기간 내 반복 등재된 게임은 행위자·도구 확인율이 84.8%로, 단회 등재 게임(63.9%)보다 높았습니다."
+        },
+        {
+          type: "heading",
+          text: "연구의 의의"
+        },
+        {
+          type: "text",
+          text: "콘텐츠 추가를 단순한 유무가 아니라 유형과 조합으로 구분하는 분석 기준을 제시했습니다. 또한 모든 판정을 공식 기록과 연결해, 사례별로 근거를 추적하고 재검토할 수 있는 데이터 구조를 만들었습니다.\n\n결과는 선정된 기록에 대한 기술적 분석이며, 특정 유형이 매출에 미치는 효과로 해석하지 않았습니다."
+        },
+        {
+          type: "heading",
+          text: "게임 기획 관점에서"
+        },
+        {
+          type: "text",
+          text: "매출 상위 게임의 업데이트는 '새로운 공간'과 '그 공간에서 쓸 새로운 수단'을 함께 제공하는 경우가 가장 많았습니다. 업데이트 콘텐츠를 하나씩 따로 설계하기보다, 서로 맞물리는 조합 단위로 기획해야 한다는 관점을 데이터로 확인한 연구입니다."
         }
       ]
     },
@@ -1899,7 +1955,7 @@ ctx.fillText('화면 클릭 = 점프', 18, 97);
     ctx.fillStyle = C.fg2;
 
     ctx.fillText(
-      '잠시 후 다음 테스트 · 클릭하면 바로 전환',
+      '잠시 후 다시 시작 · 클릭하면 바로 재시작',
       w / 2,
       h * 0.46
     );
@@ -1945,7 +2001,13 @@ function resetScene() {
   SH = f.h;
   initFreeze(SW, SH);
   initMath();
+  // 화면 크기가 바뀌어도 선택한 테스트(A/B)와 결과 유지
+  const prevPlay = P;
   initPlay(SW, SH);
+  if (prevPlay) {
+    P.test = prevPlay.test;
+    P.result = prevPlay.result;
+  }
 }
 
 
@@ -2385,7 +2447,8 @@ const onScroll = ()=>nav.classList.toggle('scrolled', scrollY > 20); addEventLis
 const copyBtn = document.getElementById('copy');
 copyBtn.addEventListener('click', ()=>{
   const el = document.getElementById('addr');
-  const sel = ()=>{ const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); copyBtn.textContent='선택됨'; setTimeout(()=>copyBtn.textContent='이메일 복사',1600); };
+  // 클립보드가 막힌 환경: 주소가 숨겨져 있으니 버튼에 직접 보여줌
+  const sel = ()=>{ copyBtn.textContent = el.textContent.trim(); setTimeout(()=>copyBtn.textContent='이메일 복사',4000); };
   try{ navigator.clipboard.writeText(el.textContent.trim()).then(()=>{ copyBtn.textContent='복사됨'; setTimeout(()=>copyBtn.textContent='이메일 복사',1600); }, sel); }catch(err){ sel(); }
 });
 })();
