@@ -495,7 +495,7 @@ footer{padding-block:28px 40px;color:var(--dim);font-size:12px}
 
 
 /* 활동 */
-.act-list{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.act-list{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .act-list li{--c:#8b8e99;position:relative;padding:30px 24px 0 0}
 .act-list li::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--c)}
 .act-list li::after{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--c)}
@@ -576,9 +576,29 @@ main::before{content:"";position:absolute;inset:0;pointer-events:none;background
 .me-info b{font-size:17px;font-weight:700;color:var(--fg)}
 .me-info #addr{user-select:all}
 .orgs{list-style:none;margin:0 auto 0 0;padding:0;display:flex;gap:24px}
-.orgs li{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;line-height:1.3;color:#e9e8ee}
-.orgs i{display:grid;place-items:center;width:56px;height:56px;border-radius:13px;background:radial-gradient(120% 100% at 28% 0%,#fdfcf9,#e6e5e2 52%,#bfc1c6);box-shadow:inset 0 1px 1px #fff,inset 0 -10px 18px #4a4f5a26,0 0 0 1px #ffffff33,0 10px 26px #000000b3,0 0 26px #fff6df33}
-.orgs img{display:block;width:44px;height:44px;object-fit:contain}
+.orgs button{appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;line-height:1.3;color:#e9e8ee}
+.orgs button i{transition:transform .18s}
+.orgs button:hover i{transform:translateY(-3px)}.orgs button:active i{transform:scale(.94)}
+.orgs button:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:12px}
+.org-box{border:0;padding:0;margin:auto;width:min(360px,calc(100vw - 40px));max-height:calc(100dvh - 40px);overflow:auto;border-radius:20px;background:#121218;color:var(--fg);box-shadow:0 0 0 1px #ffffff1f,0 30px 80px #000}
+.org-box::backdrop{background:#000000b8;backdrop-filter:blur(6px)}
+html:has(.org-box[open]){overflow:hidden}
+.org-in{position:relative;padding:34px 24px 24px;text-align:center}
+.org-x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;color:var(--fg-2);font-size:16px;cursor:pointer}
+.org-box i{width:84px;height:84px;margin:0 auto 16px;border-radius:20px}
+.org-box i img{width:66px;height:66px}
+.org-box h2{margin:0;font-size:22px;font-weight:700;line-height:1.35}
+.org-box p{margin:4px 0 0;font-size:16px;color:var(--fg-2)}
+.org-box time{font-size:14px;color:var(--muted)}
+.org-box #orgBody>time{display:block;margin-top:6px}
+.org-box ul{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line-strong)}
+.org-box li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);text-align:left}
+.org-box li:last-child{border-bottom:0;padding-bottom:0}
+.org-box li b{font-size:15px;font-weight:600}
+.orgs i,.org-box i{display:grid;place-items:center;width:56px;height:56px;border-radius:13px;background:radial-gradient(120% 100% at 28% 0%,#fdfcf9,#e6e5e2 52%,#bfc1c6);box-shadow:inset 0 1px 1px #fff,inset 0 -10px 18px #4a4f5a26,0 0 0 1px #ffffff33,0 10px 26px #000000b3,0 0 26px #fff6df33}
+.orgs img,.org-box img{display:block;object-fit:contain}
+.orgs img{width:44px;height:44px;object-fit:contain}
+.org-in i{width:84px!important;height:84px!important;border-radius:20px!important}
 @supports (corner-shape:squircle){.orgs i{border-radius:28px;corner-shape:squircle}}
 .me-links a,.me-links button{display:inline-flex;align-items:center;min-height:44px;padding:0 19px;border:1px solid #ffffff38;border-radius:22px;background:#ffffff17;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-size:14px;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s}
 .me-links a:hover,.me-links button:hover{background:#ffffff2e;border-color:#ffffff80}
@@ -708,6 +728,7 @@ main::before{content:"";position:absolute;inset:0;pointer-events:none;background
 
 </main>
 
+<dialog class="org-box" id="orgBox" aria-labelledby="orgName"><div class="org-in"><button type="button" class="org-x" aria-label="닫기">✕</button><div id="orgBody"></div></div></dialog>
 <div class="watch" id="watch" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden>
   <div class="watch-in">
     <button class="close" type="button" id="wClose" aria-label="닫기"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
@@ -747,9 +768,9 @@ const SITE = {
   instagram: { handle: '@hakawari_', url: 'https://www.instagram.com/hakawari_/' },
   /* 소속 로고: 앱 아이콘 모양 흰 칸 안에 원본 색 그대로 */
   orgs: [
-    { name: '성결대학교', logo: 'images/org_sungkyul.webp' },
-    { name: 'UNIDEV', logo: 'images/org_unidev.webp' },
-    { name: 'SNUGDC', logo: 'images/org_snugdc.webp' }
+    { name: '성결대학교', logo: 'images/org_sungkyul.webp', text: '미디어소프트웨어학과', date: '2025.03 ~ 재학 중', acts: ['성결대학교 게임잼'] },
+    { name: 'UNIDEV', logo: 'images/org_unidev.webp', text: '전국대학생게임개발동아리연합', date: '2026.09 ~ 현재', acts: ['UNICODE 27 참가', '넥슨 사옥 방문 행사'] },
+    { name: 'SNUGDC', logo: 'images/org_snugdc.webp', text: '게임 개발 동아리', date: '2026.09 ~ 현재' }
   ],
   /* open: 누르면 열리는 프로젝트 id (없으면 생략) */
   awards: [
@@ -760,7 +781,6 @@ const SITE = {
   /* 오래된 순서 */
   activities: [
     { date: '2026.06.29', title: '성결대학교 게임잼', text: '6월 29일 ~ 7월 2일' },
-    { date: '2026.09 ~ 현재', title: 'UNIDEV', text: '전국대학생게임개발동아리연합, SNUGDC 동아리원' },
     { date: '2026.11.07', title: 'UNICODE 27 참가', text: 'UNIDEV 게임 개발자 컨퍼런스' },
     { date: '2026.11.13', title: '넥슨 사옥 방문 행사', text: 'UNIDEV, 넥슨코리아 판교 본사' }
   ],
@@ -1544,7 +1564,17 @@ document.getElementById('awardList').innerHTML = SITE.awards.map(a=>{
   return `<li>${a.open ? `<button type="button" data-open="${esc(a.open)}">${body}<i>프로젝트 보기</i></button>` : `<div>${body}</div>`}</li>`;
 }).join('');
 document.getElementById('activityList').innerHTML = SITE.activities.map(a=>`<li><time>${esc(a.date)}</time><b>${esc(a.title)}</b><span>${esc(a.text)}</span></li>`).join('');
-document.getElementById('orgs').innerHTML = SITE.orgs.map(o=>`<li><i><img src="${esc(o.logo)}" alt=""></i><span>${esc(o.name)}</span></li>`).join('');
+document.getElementById('orgs').innerHTML = SITE.orgs.map((o,n)=>`<li><button type="button" data-org="${n}" aria-haspopup="dialog"><i><img src="${esc(o.logo)}" alt=""></i><span>${esc(o.name)}</span></button></li>`).join('');
+/* 소속 로고를 누르면 뜨는 창 */
+const orgBox = document.getElementById('orgBox');
+document.getElementById('orgs').addEventListener('click', e=>{
+  const b = e.target.closest('[data-org]'); if(!b) return;
+  const o = SITE.orgs[b.dataset.org];
+  const acts = SITE.activities.filter(a=>(o.acts||[]).includes(a.title));
+  document.getElementById('orgBody').innerHTML = `<i><img src="${esc(o.logo)}" alt=""></i><h2 id="orgName">${esc(o.name)}</h2><p>${esc(o.text)}</p><time>${esc(o.date)}</time>` + (acts.length ? `<ul>${acts.map(a=>`<li><b>${esc(a.title)}</b><time>${esc(a.date)}</time></li>`).join('')}</ul>` : '');
+  orgBox.showModal();
+});
+orgBox.addEventListener('click', e=>{ if(e.target===orgBox || e.target.closest('.org-x')) orgBox.close(); });
 // 배너에 떨어지는 꽃잎 (움직임 줄이기 설정이면 안 나옴)
 (() => {
   const cv = document.getElementById('petals'), ctx = cv.getContext('2d');
