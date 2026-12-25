@@ -510,7 +510,9 @@ footer{padding-block:28px 40px;color:var(--dim);font-size:12px}
   .act-list li::after{top:6px}
 }
 @media(max-width:680px){
-  #grid [data-id=luciddream] img{object-position:62% 50%}
+  #grid [data-id=luciddream] img{object-position:70% 50%}
+  #grid [data-id=vellorne] img{object-position:50% 50%}
+  #grid [data-id=kagero] img{object-position:50% 50%}
 }
 /* 프로필 */
 .top-banner{position:relative;display:flex;align-items:flex-end;gap:22px;min-height:clamp(230px,25vw,320px);padding:clamp(18px,2.6vw,32px);border-radius:16px;overflow:hidden;background:linear-gradient(0deg,#08090ccc,#08090c8a 22%,#08090c3d 44%,transparent 68%),url("images/banner_lucid.webp") 100% 40%/cover}
@@ -765,7 +767,7 @@ const SITE = {
   projects: [
 
     {
-      id: 'stylishrevenge', order: 8, cat: 'unreal', live: true, title: 'Stylish : REVENGE', images: [
+      id: 'stylishrevenge', tile: { img: 'images/thumb_revenge.webp' }, order: 8, cat: 'unreal', live: true, title: 'Stylish : REVENGE', images: [
         'images/revenge0.png',
         'images/revenge1.png',
         'images/revenge2.png',
@@ -830,7 +832,7 @@ const SITE = {
     },
 
     {
-      id: 'vellorne', tile: { title: '벨로른의 마지막 왕', img: 'images/vellorne_hero.webp' }, order: 4, cat: 'unreal', title: '벨로른의 마지막 왕, 알드윈', images: [
+      id: 'vellorne', tile: { title: '벨로른의 마지막 왕', img: 'images/thumb_vellorne.webp' }, order: 4, cat: 'unreal', title: '벨로른의 마지막 왕, 알드윈', images: [
         'images/vellorne00.png',
         'images/vellorne01.png',
         'images/vellorne02.png',
@@ -930,7 +932,7 @@ const SITE = {
     },
 
     {
-      id: 'luciddream', tile: { title: 'Lucid Dream', note: 'MSW 서비스 중', img: 'images/lucid_tile.webp' }, order: 3, cat: 'msw', title: '[Lucid Dream] 메이플스토리 월드 게임 크리에이터 챌린지 수상작', images: [
+      id: 'luciddream', tile: { title: 'Lucid Dream', note: 'MSW 서비스 중', img: 'images/thumb_lucid.webp' }, order: 3, cat: 'msw', title: '[Lucid Dream] 메이플스토리 월드 게임 크리에이터 챌린지 수상작', images: [
         'images/lucid0.png',
         'images/lucid5.png',
         'images/lucid6.png',
@@ -1059,7 +1061,7 @@ const SITE = {
     },
 
     {
-      id: 'kagero', order: 6, cat: 'unreal', live: true, title: 'Kagero', images: [
+      id: 'kagero', tile: { img: 'images/thumb_kagero.webp' }, order: 6, cat: 'unreal', live: true, title: 'Kagero', images: [
         'images/kagero0.png',
       ], engine: 'Unreal Engine 5', status: '기획',
       details: [
@@ -1076,7 +1078,7 @@ const SITE = {
     },
 
     {
-      id: 'research0', tile: { title: '한국게임학회 논문', note: '우수발표논문상' }, order: 5, cat: 'research', title: '[한국게임학회 2026 추계학술대회]', images: [
+      id: 'research0', tile: { title: '한국게임학회 논문', note: '우수발표논문상', img: 'images/thumb_research.webp' }, order: 5, cat: 'research', title: '[한국게임학회 2026 추계학술대회]', images: [
         'images/research_cover.webp'
       ], engine: '한국게임학회', status: '우수발표 논문 수상',
       details: [
