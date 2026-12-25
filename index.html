@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="게임 개발자 하성욱의 포트폴리오">
-<meta name="theme-color" content="#08090C">
+<meta name="theme-color" content="#0B0B0F">
 <title>하성욱 포트폴리오</title>
+<link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="포트폴리오">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -404,7 +408,7 @@ footer{padding-block:28px 40px;color:var(--dim);font-size:12px}
 @media(max-width:360px){.c-actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ch-card:hover,.step:hover,.btn:hover{transform:none}.screen-tilt{transform:none}}
 @media(forced-colors:active){.hero-copy h1 em{-webkit-text-fill-color:CanvasText;background:none}}
-#contact #addr {
+#contact-old {
   display: none !important;
 }
 /* 프로젝트 페이지네이션 */
@@ -452,6 +456,187 @@ footer{padding-block:28px 40px;color:var(--dim);font-size:12px}
   scroll-margin-top: 130px;
 }
 
+/* ===== 새 구성: 게임 화면 우선 ===== */
+.hero{padding:calc(88px + env(safe-area-inset-top,0px)) 0 0}
+.show{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shot{position:relative;display:block;padding:0;border:1px solid #34323e;border-radius:16px;overflow:hidden;background:#111216;cursor:pointer;text-align:left;aspect-ratio:16/9;min-width:0;transition:border-color .25s}
+.show.all .shot:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.shot:hover{border-color:var(--lavender)}
+.shot:hover img,.shot:hover video{transform:scale(1.025)}
+.shot::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#08090ce6);pointer-events:none}
+.shot-cap{position:absolute;z-index:1;left:18px;right:18px;bottom:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.shot-cap b{font-size:17px;font-weight:600;line-height:1.35}
+.shot-cap span{font-size:13px;color:#dcdde4}
+.show.all .shot:first-child .shot-cap{left:24px;right:24px;bottom:20px}
+.show.all .shot:first-child b{font-size:26px}
+.show.all .shot:first-child .shot-cap span{font-size:15px}
+#channel{border-top:0;padding-top:clamp(44px,5vw,64px)}
+.proj-title{margin-bottom:14px}
+#awards{border-top:0;padding-top:0}
+#awards .h2:not(:first-child){margin-top:clamp(48px,6vw,72px)}
+@media(max-width:900px){
+}
+@media(max-width:680px){
+  .show:not(.all){grid-template-columns:minmax(0,1fr)}
+  .show:not(.all) .shot{aspect-ratio:16/9}
+  .show.all .shot:nth-child(4){grid-column:span 2;aspect-ratio:16/9}
+  .hero{padding-top:calc(76px + env(safe-area-inset-top,0px))}
+  .show{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .shot{border-radius:12px;aspect-ratio:4/3}
+  .show.all .shot:first-child{grid-row:auto;aspect-ratio:16/10}
+  .shot-cap{left:12px;right:12px;bottom:10px}
+  .shot-cap b{font-size:15px}
+  .show.all .shot:first-child .shot-cap{left:16px;right:16px;bottom:14px}
+  .show.all .shot:first-child b{font-size:21px}
+  .show.all .shot:first-child .shot-cap span{font-size:14px}
+  .nav-links a{padding:0 7px}
+}
+
+
+/* 활동 */
+.act-list{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.act-list li{--c:#8b8e99;position:relative;padding:30px 24px 0 0}
+.act-list li::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--c)}
+.act-list li::after{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--c)}
+.act-list time{display:block;font-size:14px;color:var(--muted)}
+.act-list b{display:block;margin-top:4px;font-size:19px;font-weight:600;line-height:1.4}
+.act-list span{display:block;margin-top:4px;font-size:14px;line-height:1.6;color:var(--fg-2)}
+@media(max-width:900px){
+  .act-list{grid-template-columns:minmax(0,1fr)}
+  .act-list li{padding:0 0 28px 32px}
+  .act-list li::before{left:6px;right:auto;top:8px;bottom:-8px;width:2px;height:auto}
+  .act-list li:last-child::before{background:linear-gradient(var(--c),transparent)}
+  .act-list li::after{top:6px}
+}
+@media(max-width:680px){
+  #grid [data-id=luciddream] img{object-position:62% 50%}
+}
+/* 프로필 */
+.top-banner{position:relative;display:flex;align-items:flex-end;gap:22px;min-height:clamp(230px,25vw,320px);padding:clamp(18px,2.6vw,32px);border-radius:16px;overflow:hidden;background:linear-gradient(0deg,#08090ccc,#08090c8a 22%,#08090c3d 44%,transparent 68%),url("images/banner_lucid.webp") 100% 40%/cover}
+.me-pic{flex:none;width:112px;height:112px;border-radius:50%;object-fit:cover}
+.me-main h1{margin:0;font:700 clamp(34px,4.4vw,54px)/1.15 var(--font-body);letter-spacing:-.04em}
+.me-main p{margin:4px 0 6px;font-size:17px;color:#e6e6ec}
+.me-info{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 32px;margin-top:20px}
+.me-info p{margin:0;font-size:15px;line-height:1.75;color:var(--fg-2)}
+.me-links{display:flex;gap:8px}
+.me-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line-strong);border-radius:22px;font-size:14px;text-decoration:none;transition:border-color .2s}
+.me-links a:hover{border-color:var(--fg)}
+/* 수상 */
+.award-list{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line-strong)}
+.award-list li{border-bottom:1px solid var(--line)}
+.award-list button,.award-list div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) 96px 104px;align-items:baseline;gap:4px 24px;width:100%;padding:24px 0;border:0;background:none;text-align:left}
+.award-list button{cursor:pointer}
+.award-list b{font-size:clamp(24px,2.7vw,34px);font-weight:700;line-height:1.25;letter-spacing:-.035em;color:var(--fg)}
+.award-list span{font-size:16px;color:var(--fg-2)}
+.award-list time{font-size:14px;color:var(--muted)}
+.award-list i{font-style:normal;font-size:14px;text-align:right;color:var(--fg-2);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:5px}
+.award-list button:hover i{color:var(--fg);text-decoration-color:var(--fg)}
+@media(max-width:900px){
+  .award-list button,.award-list div{grid-template-columns:minmax(0,1fr) auto;padding:20px 0}
+  .award-list b,.award-list span{grid-column:1/-1}
+}
+@media(max-width:680px){
+  .top-banner{gap:14px;min-height:300px;padding:16px 4px 4px;overflow:visible;background:none}
+  .top-banner::before{content:"";position:absolute;inset:0;border-radius:16px 16px 0 0;background:url("images/banner_lucid.webp") 87% 0/auto 100% no-repeat;-webkit-mask-image:linear-gradient(#000 38%,#000000d9 52%,#0000008c 68%,#0000003b 84%,#00000012 94%,transparent);mask-image:linear-gradient(#000 38%,#000000d9 52%,#0000008c 68%,#0000003b 84%,#00000012 94%,transparent)}
+  .top-banner>*{position:relative}
+  .me-main{text-shadow:0 1px 14px #08090c}
+  .me-pic{width:76px;height:76px}
+  .me-main p{margin:2px 0 4px;font-size:15px}
+  .me-info{margin-top:14px;gap:12px}
+  .me-info p{font-size:14px}
+  .me-links{flex-basis:100%}
+  .me-links a{flex:1;justify-content:center}
+}
+/* ===== 밤하늘 테마 ===== */
+:root{--bg:#0b0b0f;--bg-glass:#0b0b0fd9;--fg:#f6f4ef;--fg-2:#d6d6dc;--muted:#a5a6b0;--line:#ffffff1f;--line-strong:#ffffff47}
+html{overflow-x:clip}
+body{background:url("images/bg_night.webp") 50% 0/100% 100% no-repeat,var(--bg)}
+main{position:relative;overflow:clip}
+main>section{position:relative;z-index:1}
+main::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("images/bg_stars.webp") 50% 300px/720px;-webkit-mask-image:linear-gradient(90deg,#000,#0000004d 13%,#0000004d 87%,#000);mask-image:linear-gradient(90deg,#000,#0000004d 13%,#0000004d 87%,#000)}
+.tabs-row{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* 배너 */
+.hero{position:relative;overflow:visible;background:none;padding-top:0}
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:clamp(440px,36vw,640px);background:linear-gradient(#0b0820b3,transparent 130px),url("images/banner_lucid.webp") 70% 0/cover no-repeat;-webkit-mask-image:linear-gradient(#000 44%,#000000e0 55%,#000000ad 65%,#0000006b 75%,#0000002e 85%,#0000000a 94%,transparent);mask-image:linear-gradient(#000 44%,#000000e0 55%,#000000ad 65%,#0000006b 75%,#0000002e 85%,#0000000a 94%,transparent)}
+.petals{position:absolute;inset:0 0 auto;width:100%;height:clamp(440px,36vw,640px);pointer-events:none}
+.hero .wrap{position:relative}
+.top-banner{min-height:clamp(350px,29.5vw,520px);padding:0 0 40px;overflow:visible;border-radius:0;background:none}
+.top-banner{gap:16px}
+.me-main h1{font-size:34px}
+.me-main p{font-size:14px;margin:2px 0 3px}
+.me-pic{width:76px;height:76px;box-shadow:0 0 0 1px #ffffff40,0 0 32px #fff1cf4d}
+.me-main{text-shadow:0 1px 18px #0b0b0fe6,0 0 4px #0b0b0f80}
+.nav:not(.scrolled) .nav-links a{color:#ffffffe0}
+/* 프로필 정보 */
+.me-info{margin-top:0;gap:22px 44px;flex-wrap:nowrap}
+.me-info p{color:var(--muted)}
+.me-info b{font-size:17px;font-weight:700;color:var(--fg)}
+.me-info #addr{user-select:all}
+.orgs{list-style:none;margin:0 auto 0 0;padding:0;display:flex;gap:24px}
+.orgs li{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;line-height:1.3;color:#e9e8ee}
+.orgs i{display:grid;place-items:center;width:56px;height:56px;border-radius:13px;background:radial-gradient(120% 100% at 28% 0%,#fdfcf9,#e6e5e2 52%,#bfc1c6);box-shadow:inset 0 1px 1px #fff,inset 0 -10px 18px #4a4f5a26,0 0 0 1px #ffffff33,0 10px 26px #000000b3,0 0 26px #fff6df33}
+.orgs img{display:block;width:44px;height:44px;object-fit:contain}
+@supports (corner-shape:squircle){.orgs i{border-radius:28px;corner-shape:squircle}}
+.me-links a,.me-links button{display:inline-flex;align-items:center;min-height:44px;padding:0 19px;border:1px solid #ffffff38;border-radius:22px;background:#ffffff17;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-size:14px;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s}
+.me-links a:hover,.me-links button:hover{background:#ffffff2e;border-color:#ffffff80}
+/* 제목 앞 별 */
+#channel .h2,#awards .h2{display:flex;align-items:center;gap:14px}
+#channel .h2::before,#awards .h2::before{content:"";flex:none;width:.62em;height:.62em;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 6px #fff)}
+/* 프로젝트 */
+.shot{border:0;box-shadow:0 0 0 1px #ffffff1f,0 14px 40px #0008;transition:box-shadow .3s,transform .3s var(--ease)}
+.shot:hover{box-shadow:0 0 0 1px #ffffff8c,0 0 38px #a98bff59;transform:translateY(-3px)}
+/* 수상, 활동 */
+.award-list li{position:relative}
+.award-list li::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:linear-gradient(90deg,#fff,transparent);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease)}
+.award-list li:hover::after{transform:scaleX(1)}
+.award-list b{text-shadow:0 0 26px #ffffff2e}
+.act-list li{--c:#ffffff80}
+.act-list li::before{height:1px}
+.act-list li::after{width:15px;height:15px;top:-1px;border:0;border-radius:0;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+#awards{padding-bottom:0}
+/* 페이지 끝 풍경 */
+.end-scene{position:relative;height:clamp(260px,32vw,560px);margin-top:20px;background:linear-gradient(transparent 70%,#0b0b0f),url("images/end_scene.webp") 30% 100%/cover no-repeat;-webkit-mask-image:linear-gradient(transparent,#0000002e 16%,#0000008c 34%,#000000d9 52%,#000 68%);mask-image:linear-gradient(transparent,#0000002e 16%,#0000008c 34%,#000000d9 52%,#000 68%)}
+/* 별자리 게임패드, 별똥별 */
+#activityTitle{position:relative}
+.constel{position:absolute;right:0;bottom:-8px;width:200px;height:auto;overflow:visible;font-size:0;filter:drop-shadow(0 0 5px #c9b8ff)}
+.constel .ln{fill:none;stroke:#cfc3f5;stroke-opacity:.38;stroke-width:1}
+.constel path{fill:#fff}
+.shoot{position:absolute;pointer-events:none;width:150px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,#c7b3ff80 30%,transparent);opacity:0;rotate:-32deg}
+.s1{top:70px;left:44%}.s2{top:150px;left:30%}
+/* 끝 풍경의 빛 */
+.end-scene::after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,#e6c8ff59,transparent) 30% 78%/46% 70% no-repeat}
+/* 나비 */
+.fly{position:absolute;z-index:0;pointer-events:none;filter:drop-shadow(0 0 16px #a98bff99)}
+.f1{width:92px;right:max(2.5vw,calc(50% - 690px));top:47%;transform:rotate(14deg)}
+.f2{width:58px;left:max(1.5vw,calc(50% - 680px));top:59%;transform:rotate(-24deg) scaleX(-1);opacity:.85}
+.f3{width:112px;right:max(6vw,calc(50% - 560px));bottom:clamp(230px,27vw,470px);transform:rotate(-8deg)}
+@media(prefers-reduced-motion:no-preference){.fly{animation:float 7s ease-in-out infinite alternate}.f2{animation-duration:9s}.f3{animation-duration:8s}.constel path:not(.ln){animation:twinkle 3.6s ease-in-out var(--d) infinite}.shoot{animation:shoot 11s linear 2s infinite}.s2{animation-duration:17s;animation-delay:7s}.end-scene::after{animation:glow 5s ease-in-out infinite alternate}
+@keyframes twinkle{50%{opacity:.3}}@keyframes glow{from{opacity:.35}}
+@keyframes shoot{0%{opacity:0;translate:0 0}1%{opacity:1}7%{opacity:0;translate:-340px 212px}100%{opacity:0;translate:-340px 212px}}
+@keyframes float{from{translate:0 -9px}to{translate:-8px 11px}}}
+@media(max-width:1080px){.me-info{flex-wrap:wrap}.me-links{flex-basis:100%}}
+@media(max-width:900px){.act-list li::before{height:auto;width:1px}.act-list li::after{top:5px;left:-1px}}
+@media(max-width:680px){
+  body{background-size:auto 100%}
+  main::before{background-size:560px;opacity:.4;-webkit-mask-image:none;mask-image:none}
+  .top-banner::before{display:none}
+  .hero::before,.petals{height:430px}
+  .hero::before{background-position:0 0,93% 0;background-size:auto,auto 450px}
+  .top-banner{min-height:0;gap:12px;padding:318px 0 0;align-items:center}
+  .me-pic{width:60px;height:60px}
+  .me-main h1{font-size:24px}
+  .me-main p{margin:0;font-size:13px}
+  .me-info{margin-top:20px;gap:18px}
+  .me-info>p:first-child{flex-basis:100%}
+  .orgs{flex:1 0 100%;gap:26px}
+  .orgs i{width:54px;height:54px}
+  .constel{width:126px;bottom:-6px}
+  .s1{left:88%}.s2{left:70%;top:210px}
+  .me-links{gap:7px}
+  .me-links a,.me-links button{flex:1 1 0;padding:0 4px;justify-content:center}
+  .f1{width:58px;right:18px;top:54.6%}.f2{display:none}.f3{width:74px;right:26px;bottom:250px}
+}
 </style>
 
 </head>
@@ -459,135 +644,34 @@ footer{padding-block:28px 40px;color:var(--dim);font-size:12px}
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="맨 위로"><span class="brand-mark">HSW</span><span class="brand-name">하성욱<span class="brand-sub"> </span></span></a>
-    <nav class="nav-links" aria-label="섹션 이동"><a href="#workflow">작업 방식</a><a href="#channel">프로젝트</a><a href="#contact">협업</a></nav>
+    <nav class="nav-links" aria-label="섹션 이동"><a href="#channel">프로젝트</a><a href="#awards">수상</a></nav>
   </div>
 </header>
 
 <main id="top">
   <section class="hero" aria-labelledby="heroTitle">
-    <div class="screen-zone" id="zone">
-      <div class="wrap">
-        <div class="screen-wrap">
-          <div class="screen-tilt">
-            <div class="frame">
-              <canvas id="screen" tabindex="0" role="img" aria-label="인터랙티브 스크린. 클릭 또는 Enter로 실행. SIMPLICITY는 Space를 누르는 동안 시간 정지."></canvas>
-
-<div class="play-controls" id="playControls" hidden>
-  <button type="button" class="play-mode active" data-test="0">
-    일반 점프
-  </button>
-  <button type="button" class="play-mode" data-test="1">
-    코요테 타임
-  </button>
-  <button type="button" class="play-retry" id="playRetry">
-    ↻ 다시 시작
-  </button>
-</div>
-
-              <div class="scan" aria-hidden="true"></div>
-              <div class="screen-tag" aria-hidden="true"><i></i><span id="scrTag">CH 01 · LOGIC</span></div>
-              <div class="screen-cap" id="scrCap" aria-live="polite"></div>
-            </div>
-          </div>
-          <div class="screen-glow" aria-hidden="true"></div>
+    <canvas class="petals" id="petals" aria-hidden="true"></canvas>
+    <span class="shoot s1" aria-hidden="true"></span><span class="shoot s2" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="top-banner">
+        <img class="me-pic" src="images/logo_pad.svg" alt="">
+        <div class="me-main">
+          <h1 id="heroTitle">하성욱</h1>
+          <p>게임 기획자 · 개발자</p>
         </div>
       </div>
-      <div class="floor" aria-hidden="true"></div>
-    </div>
-
-    <div class="hero-copy wrap">
-      <p class="eyebrow">TECHNICAL GAME DESIGNER</p>
-      <h1 id="heroTitle">Beyond the Game.<br><em>The Art of Play.</em></h1>
-      <p class="lede">재미를 기획하고, 경험을 설계하는 테크니컬 게임 디자이너입니다.</p>
-      <div class="channels" id="channels" role="group" aria-label="나를 설명하는 세 가지 채널">
-        <button class="ch-card" type="button" data-mode="0" aria-pressed="true">
-          <span class="ch-top"><span>CH 01</span><span class="ch-live"></span></span>
-          <svg class="ch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/><path d="M15 6.5a4 4 0 0 1 2.5 2.5"/></svg>
-          <span class="ch-big">LOGIC</span>
-          <span class="ch-title">직관적인 경험을 만드는 논리</span>
-          <span class="ch-desc">복잡한 계산과 시스템을 설계하되, 플레이어에게는 직관적인 경험을 전달합니다.</span>
-          <span class="ch-bar" aria-hidden="true"><i></i></span>
-        </button>
-        <button class="ch-card" type="button" data-mode="1" aria-pressed="false">
-          <span class="ch-top"><span>CH 02</span><span class="ch-live"></span></span>
-          <svg class="ch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
-          <span class="ch-big">SIMPLICITY</span>
-          <span class="ch-title">하나의 규칙, 무한한 가능성</span>
-          <span class="ch-desc">단순한 조작 하나에서 시작해 다양한 상황과 깊이 있는 플레이를 만들어 냅니다.</span>
-          <span class="ch-bar" aria-hidden="true"><i></i></span>
-        </button>
-        <button class="ch-card" type="button" data-mode="2" aria-pressed="false">
-          <span class="ch-top"><span>CH 03</span><span class="ch-live"></span></span>
-          <svg class="ch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4l12 8-12 8z"/><path d="M3 20h4"/></svg>
-          <span class="ch-big">PLAYTEST</span>
-          <span class="ch-title">작은 차이가 만드는 플레이 경험</span>
-          <span class="ch-desc">직접 플레이하고 비교하며, 작은 설계의 차이가 조작감에 미치는 영향을 검증합니다.</span>
-
-          <span class="ch-bar" aria-hidden="true"><i></i></span>
-        </button>
-      </div>
-      <p class="hint mono">카드를 선택해 저의 게임 디자인 철학을 살펴보세요.</p>
-      <div class="cta-row">
-        <a class="btn btn-glow" href="#channel">프로젝트 보기 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <div class="me-info">
+        <p><b>성결대학교 미디어소프트웨어학과 25학번</b><br>Unreal Engine 5, Unity, MapleStory Worlds</p>
+        <ul class="orgs" id="orgs" aria-label="소속"></ul>
+        <p class="me-links"><a id="meInsta" href="#" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/@hakawari" target="_blank" rel="noopener noreferrer">YouTube</a><button type="button" id="copy">이메일 복사</button></p>
+        <p id="addr" hidden></p>
       </div>
     </div>
   </section>
 
-  <section class="section" id="workflow" aria-labelledby="flowTitle">
+  <section class="section" id="channel" aria-labelledby="projTitle">
     <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow">Workflow</p><h2 class="h2" id="flowTitle">아이디어가 플레이가 되기까지</h2></div>
-        <p>단순하게 시작하고, 계산으로 다듬고, 손으로 확인합니다.</p>
-      </div>
-      <ol class="steps" id="steps"></ol>
-    </div>
-  </section>
-
-  <section class="section" id="channel" aria-labelledby="chName">
-    <div class="wrap">
-      <div class="banner" aria-hidden="true">
-        <span class="banner-tag"><span data-count></span> </span>
-        <span class="banner-text"></span>
-      </div>
-      <div class="ch-head">
-                <div class="avatar" aria-hidden="true"><img src="images/emblem0.png" alt=""
-                    style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;"></div>
-                <div class="ch-info">
-          <h2 class="ch-name" id="chName">하성욱</h2>
-          <p class="ch-handle"><span id="handle"></span> · 프로젝트 <span data-count>0</span>개</p>
-          <p class="ch-role">Technical Game Designer</p>
-          <div class="ch-profile-details" aria-label="활동 소속 및 학력">
-            <div class="ch-profile-line">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              <span>UNIDEV · SNUGDC</span>
-            </div>
-            <div class="ch-profile-line education">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 10 10-6 10 6-10 6-10-6Z"/><path d="M6 12.5V17c3.5 3 8.5 3 12 0v-4.5M22 10v7"/></svg>
-              <span>성결대학교 미디어소프트웨어학과</span>
-            </div>
-            <div class="ch-profile-line">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="5" width="20" height="14" rx="4" />
-                <path d="m10 9 5 3-5 3z" />
-              </svg>
-            
-              <a href="https://www.youtube.com/@hakawari" target="_blank" rel="noopener noreferrer"
-                style="text-decoration:none;color:inherit;">
-                YouTube
-              </a>
-            </div>
-            </div>
-          <ul class="tags">
-  <li>게임 디자인</li>
-  <li>시스템 설계</li>
-  <li>게임 연구</li>
-  <li>Unreal Engine 5</li>
-  <li>Unity</li>
-  <li>MapleStory Worlds</li>
-</ul>
-        </div>
-      </div>
+      <h2 class="h2 proj-title" id="projTitle">프로젝트</h2>
       <div class="tabs-row">
         <div class="tabs" role="tablist" aria-label="프로젝트 분류" id="tabs">
           <button class="tab" role="tab" type="button" data-tab="all" aria-selected="true">홈</button>
@@ -597,7 +681,7 @@ footer{padding-block:28px 40px;color:var(--dim);font-size:12px}
           <button class="tab" role="tab" type="button" data-tab="research" aria-selected="false">연구</button>
         </div>
       </div>
-      <div class="grid" id="grid"></div>
+      <div class="show all" id="grid"></div>
       
       <nav class="pagination" id="pagination" aria-label="프로젝트 페이지" hidden>
       </nav>
@@ -605,33 +689,20 @@ footer{padding-block:28px 40px;color:var(--dim);font-size:12px}
       </section>
 
   
-<section class="section" id="contact" aria-labelledby="ctTitle">
-  <div class="wrap">
-    <div class="contact-box">
-      <div>
-        <p class="eyebrow">Contact</p>
-        <h2 class="h2" id="ctTitle">
-          새로운 이야기를<br>기다립니다.
-        </h2>
-        <p style="color:var(--muted);margin:12px 0 0;">
-          게임과 관련된 이야기나 협업 제안은<br>
-          인스타그램 DM으로 편하게 연락해 주세요.
-        </p>
-      </div>
-
-      <div class="c-actions">
-        <a class="btn btn-glow" id="igLink" href="#">
-          인스타그램 DM ↗
-        </a>
-        <button class="btn" type="button" id="copy">
-          이메일 복사
-        </button>
-        
-        <span class="addr" id="addr"></span>
-      </div>
+<section class="section" id="awards" aria-labelledby="awardTitle">
+    <div class="wrap">
+      <h2 class="h2" id="awardTitle">수상</h2>
+      <ul class="award-list" id="awardList"></ul>
+      <h2 class="h2" id="activityTitle">활동<svg class="constel" viewBox="0 0 260 160" aria-hidden="true"><path class="ln" d="M38 30L78 20L104 44L156 44L182 20L222 30L246 92L236 138L206 132L176 98L84 98L54 132L24 138L14 92ZM66 48V76M52 62H80"/><path style="--d:3.8s" d="M38 25L38.9 29.1 43 30 38.9 30.9 38 35 37.1 30.9 33 30 37.1 29.1Z"/><path style="--d:0.4s" d="M78 14L79.1 18.9 84 20 79.1 21.1 78 26 76.9 21.1 72 20 76.9 18.9Z"/><path style="--d:3.3s" d="M104 36L105.4 42.6 112 44 105.4 45.4 104 52 102.6 45.4 96 44 102.6 42.6Z"/><path style="--d:3.2s" d="M156 38L157.1 42.9 162 44 157.1 45.1 156 50 154.9 45.1 150 44 154.9 42.9Z"/><path style="--d:1.0s" d="M182 15L182.9 19.1 187 20 182.9 20.9 182 25 181.1 20.9 177 20 181.1 19.1Z"/><path style="--d:2.4s" d="M222 22L223.4 28.6 230 30 223.4 31.4 222 38 220.6 31.4 214 30 220.6 28.6Z"/><path style="--d:2.7s" d="M246 86L247.1 90.9 252 92 247.1 93.1 246 98 244.9 93.1 240 92 244.9 90.9Z"/><path style="--d:2.6s" d="M236 130L237.4 136.6 244 138 237.4 139.4 236 146 234.6 139.4 228 138 234.6 136.6Z"/><path style="--d:3.4s" d="M206 124L207.4 130.6 214 132 207.4 133.4 206 140 204.6 133.4 198 132 204.6 130.6Z"/><path style="--d:3.8s" d="M176 90L177.4 96.6 184 98 177.4 99.4 176 106 174.6 99.4 168 98 174.6 96.6Z"/><path style="--d:3.7s" d="M84 90L85.4 96.6 92 98 85.4 99.4 84 106 82.6 99.4 76 98 82.6 96.6Z"/><path style="--d:1.1s" d="M54 127L54.9 131.1 59 132 54.9 132.9 54 137 53.1 132.9 49 132 53.1 131.1Z"/><path style="--d:3.5s" d="M24 132L25.1 136.9 30 138 25.1 139.1 24 144 22.9 139.1 18 138 22.9 136.9Z"/><path style="--d:1.9s" d="M14 86L15.1 90.9 20 92 15.1 93.1 14 98 12.9 93.1 8 92 12.9 90.9Z"/><path style="--d:3.6s" d="M66 44L66.7 47.3 70 48 66.7 48.7 66 52 65.3 48.7 62 48 65.3 47.3Z"/><path style="--d:1.7s" d="M66 72L66.7 75.3 70 76 66.7 76.7 66 80 65.3 76.7 62 76 65.3 75.3Z"/><path style="--d:3.5s" d="M52 58L52.7 61.3 56 62 52.7 62.7 52 66 51.3 62.7 48 62 51.3 61.3Z"/><path style="--d:0.7s" d="M80 58L80.7 61.3 84 62 80.7 62.7 80 66 79.3 62.7 76 62 79.3 61.3Z"/><path style="--d:0.7s" d="M196 42L196.7 45.3 200 46 196.7 46.7 196 50 195.3 46.7 192 46 195.3 45.3Z"/><path style="--d:0.9s" d="M196 74L196.7 77.3 200 78 196.7 78.7 196 82 195.3 78.7 192 78 195.3 77.3Z"/><path style="--d:0.7s" d="M180 58L180.7 61.3 184 62 180.7 62.7 180 66 179.3 62.7 176 62 179.3 61.3Z"/><path style="--d:0.7s" d="M212 58L212.7 61.3 216 62 212.7 62.7 212 66 211.3 62.7 208 62 211.3 61.3Z"/></svg></h2>
+      <ul class="act-list" id="activityList"></ul>
     </div>
-  </div>
-</section>
+  </section>
+
+  <div class="end-scene" aria-hidden="true"></div>
+  <img class="fly f1" src="images/deco_butterfly.webp" alt="" aria-hidden="true">
+  <img class="fly f2" src="images/deco_butterfly.webp" alt="" aria-hidden="true">
+  <img class="fly f3" src="images/deco_butterfly.webp" alt="" aria-hidden="true">
+
 
 </main>
 
@@ -672,12 +743,24 @@ footer{padding-block:28px 40px;color:var(--dim);font-size:12px}
 const SITE = {
   email: 'seongwook2202@naver.com',
   instagram: { handle: '@hakawari_', url: 'https://www.instagram.com/hakawari_/' },
-  workflow: [
-    { title: '핵심 재미 정의', text: '게임의 중심이 되는 재미를 찾고, 이를 전달할 핵심 메커니즘을 정의합니다.', out: '코어 메커니즘' },
-    { title: '플레이 경험 확장', text: '핵심 메커니즘을 바탕으로 다양한 활용 방식과 플레이 가능성을 탐색합니다.', out: '플레이 아이디어' },
-    { title: '시스템 구체화', text: '규칙과 수치, 공간 구조를 설계하여 아이디어를 실제 구현 가능한 형태로 구체화합니다.', out: '시스템 설계' },
-    { title: '프로토타입 구현', text: '설계한 시스템을 직접 구현하고, 실제로 플레이할 수 있는 형태로 제작합니다.', out: '프로토타입' },
-    { title: '플레이 테스트 및 개선', text: '직접 플레이하며 문제점을 발견하고, 반복적인 수정을 통해 완성도를 높입니다.', out: '개선된 빌드' }
+  /* 소속 로고: 앱 아이콘 모양 흰 칸 안에 원본 색 그대로 */
+  orgs: [
+    { name: '성결대학교', logo: 'images/org_sungkyul.webp' },
+    { name: 'UNIDEV', logo: 'images/org_unidev.webp' },
+    { name: 'SNUGDC', logo: 'images/org_snugdc.webp' }
+  ],
+  /* open: 누르면 열리는 프로젝트 id (없으면 생략) */
+  awards: [
+    { date: '2026.12.05', title: '우수발표논문상', text: '한국게임학회 2026 추계학술발표대회', open: 'research0' },
+    { date: '2026.11.30', title: '창의도전상', text: '메이플스토리 월드 게임 크리에이터 챌린지', open: 'luciddream' },
+    { date: '2026.07.14', title: '장려상', text: 'G5 언리얼엔진 방학집중과정' }
+  ],
+  /* 오래된 순서 */
+  activities: [
+    { date: '2026.06.29', title: '성결대학교 게임잼', text: '6월 29일 ~ 7월 2일' },
+    { date: '2026.09 ~ 현재', title: 'UNIDEV', text: '전국대학생게임개발동아리연합, SNUGDC 동아리원' },
+    { date: '2026.11.07', title: 'UNICODE 27 참가', text: 'UNIDEV 게임 개발자 컨퍼런스' },
+    { date: '2026.11.13', title: '넥슨 사옥 방문 행사', text: 'UNIDEV, 넥슨코리아 판교 본사' }
   ],
   projects: [
 
@@ -747,7 +830,7 @@ const SITE = {
     },
 
     {
-      id: 'vellorne', order: 4, cat: 'unreal', title: '벨로른의 마지막 왕, 알드윈', images: [
+      id: 'vellorne', tile: { title: '벨로른의 마지막 왕', img: 'images/vellorne_hero.webp' }, order: 4, cat: 'unreal', title: '벨로른의 마지막 왕, 알드윈', images: [
         'images/vellorne00.png',
         'images/vellorne01.png',
         'images/vellorne02.png',
@@ -847,7 +930,7 @@ const SITE = {
     },
 
     {
-      id: 'luciddream', order: 3, cat: 'msw', title: '[Lucid Dream] 메이플스토리 월드 게임 크리에이터 챌린지 수상작', images: [
+      id: 'luciddream', tile: { title: 'Lucid Dream', note: 'MSW 서비스 중', img: 'images/lucid_tile.webp' }, order: 3, cat: 'msw', title: '[Lucid Dream] 메이플스토리 월드 게임 크리에이터 챌린지 수상작', images: [
         'images/lucid0.png',
         'images/lucid5.png',
         'images/lucid6.png',
@@ -993,7 +1076,7 @@ const SITE = {
     },
 
     {
-      id: 'research0', order: 1, cat: 'research', title: '[한국게임학회 2026 추계학술대회]', images: [
+      id: 'research0', tile: { title: '한국게임학회 논문', note: '우수발표논문상' }, order: 5, cat: 'research', title: '[한국게임학회 2026 추계학술대회]', images: [
         'images/research_cover.webp'
       ], engine: '한국게임학회', status: '우수발표 논문 수상',
       details: [
@@ -1065,7 +1148,7 @@ const SITE = {
     },
 
     {
-      id: 'unitygame', order: 2, cat: 'unity', title: '빙하타곰', video: 'images/tagom_trailer.mp4', images: [
+      id: 'unitygame', featured: true, tile: { video: 'images/tagom_hero.mp4', img: 'images/tagom_hero.webp' }, order: 2, cat: 'unity', title: '빙하타곰', video: 'images/tagom_opening.mp4', images: [
         'images/tagom_cover1.webp',
         'images/tagom_cover2.webp',      
       ], engine: 'Unity', status: 'Google Play 출시',
@@ -1452,711 +1535,58 @@ function drawStatic(cv, scene, seed){
 }
 
 /* =========================================================
-   HERO SCREEN — 나라는 개발자를 보여주는 세 채널
-   ========================================================= */
-const screen = document.getElementById('screen');
-const zone = document.getElementById('zone');
-const tagEl = document.getElementById('scrTag');
-const capEl = document.getElementById('scrCap');
-const MODES = [
-  {
-    tag: 'CH 01 · LOGIC',
-    cap: '좌표 변환과 거리 계산으로 공정한 전장을 설계합니다.'
-  },
-  {
-    tag: 'CH 02 · SIMPLICITY',
-    cap: '누르고 있는 동안 장애물의 시간이 정지합니다.'
-  },
-  {
-     tag: 'CH 03 · PLAYTEST',
-  cap: '코요테 타임을 활용한 점프 방식을 선택하고 직접 비교해 보세요.'
-  }
-];
-let mode = 0, modeTime = 0, userPicked = false, lastTap = -99, clock = 0;
-let SW = 0, SH = 0;
-function hudText(ctx, lines, x, y, align){
-  ctx.font = '500 11px "JetBrains Mono", monospace'; ctx.textAlign = align || 'right'; ctx.textBaseline = 'top';
-  lines.forEach((l,i)=>{ ctx.fillStyle = l[1] || C.dim; ctx.fillText(l[0], x, y + i*16); });
-}
-function floatsDraw(ctx, list, dt){
-  ctx.font = '600 12px "IBM Plex Sans KR", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-  for(let i=list.length-1;i>=0;i--){ const f = list[i]; f.t += dt; if(f.t > 1.4){ list.splice(i,1); continue; }
-    ctx.globalAlpha = Math.min(1, 1.6 - f.t); glow(ctx, f.c, 10); ctx.fillStyle = f.c; ctx.fillText(f.txt, f.x, f.y - f.t*22); noGlow(ctx); ctx.globalAlpha = 1; }
-}
-
-
-
-
-/* ---------- SIMPLICITY : TIME STOP ---------- */
-let F = null;
-function initFreeze(w, h) {
-  F = {
-    x: 0, speed: w * 0.14, hold: false, state: 'run', timer: 0, runTime: 0,
-    gates: [
-      { x: w * 0.68, phase: 0, speed: 2.4 },
-      { x: w * 1.14, phase: 1.8, speed: 3.1 }
-    ],
-    goal: w * 1.46
-  };
-}
-function startFreeze() {
-  if (mode === 1 && F && F.state === 'run') {
-    F.hold = true;
-    userPicked = true;
-  }
-}
-function stopFreeze() {
-  if (F) F.hold = false;
-}
-function gateHeight(g, h) {
-  const wave = (Math.sin(g.phase) + 1) / 2;
-  return h * (0.012 + wave * 0.27);
-}
-function stepFreeze(dt, w, h) {
-  if (!F) return;
-  if (F.state !== 'run') {
-    F.timer += dt;
-    if (F.timer > 2) initFreeze(w, h);
-    return;
-  }
-  F.runTime += dt;
-  F.x += F.speed * dt;
-  if (!F.hold) F.gates.forEach(g => { g.phase += g.speed * dt; });
-  const px = w * 0.22, size = Math.min(w, h) * 0.065;
-  const gateWidth = Math.max(10, w * 0.014);
-  for (const g of F.gates) {
-    const gx = g.x - F.x;
-    if (gx < px + size / 2 && gx + gateWidth > px - size / 2 && gateHeight(g, h) > size * 0.55) {
-      F.state = 'fail'; F.timer = 0; F.hold = false;
-      return;
-    }
-  }
-  if (F.x >= F.goal - px) {
-    F.state = 'success'; F.timer = 0; F.hold = false;
-  }
-}
-function drawFreeze(ctx, w, h, dt) {
-  bgGrid(ctx, w, h, 28);
-  if (!F) return;
-  const gy = h * 0.76, px = w * 0.22, size = Math.min(w, h) * 0.065;
-  if (F.hold) {
-    ctx.fillStyle = 'rgba(111,211,255,.09)'; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(207,227,255,.35)'; ctx.lineWidth = 2;
-    ctx.strokeRect(4, 4, w - 8, h - 8);
-  }
-  glow(ctx, C.accent, 8);
-  ctx.strokeStyle = C.accent; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); noGlow(ctx);
-  ctx.strokeStyle = 'rgba(63,162,255,.23)'; ctx.lineWidth = 1;
-  const ofs = ((F.x % 40) + 40) % 40;
-  for (let x = -ofs; x < w; x += 40) {
-    ctx.beginPath(); ctx.moveTo(x, gy + 7); ctx.lineTo(x - 12, gy + 18); ctx.stroke();
-  }
-  F.gates.forEach((g, i) => {
-    const gx = g.x - F.x, gh = gateHeight(g, h), gw = Math.max(10, w * 0.014);
-    if (gx < -30 || gx > w + 30) return;
-    const color = F.hold ? C.ice : C.violet;
-    glow(ctx, color, F.hold ? 22 : 12);
-    ctx.fillStyle = F.hold ? 'rgba(207,227,255,.65)' : 'rgba(140,123,255,.65)';
-    ctx.fillRect(gx, gy - gh, gw, gh); noGlow(ctx);
-    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.strokeRect(gx, gy - gh, gw, gh);
-    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.font = '500 10px "JetBrains Mono",monospace'; ctx.fillStyle = C.fg2;
-    ctx.fillText('GATE ' + (i + 1), gx + gw / 2, gy - gh - 12);
-  });
-  const goalX = F.goal - F.x;
-  if (goalX >= 0 && goalX <= w) {
-    ctx.strokeStyle = C.accent2; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(goalX, gy); ctx.lineTo(goalX, gy - 48); ctx.stroke();
-    ctx.fillStyle = C.accent2;
-    ctx.beginPath(); ctx.moveTo(goalX, gy - 48); ctx.lineTo(goalX + 26, gy - 39);
-    ctx.lineTo(goalX, gy - 30); ctx.fill();
-  }
-  const py = gy - size;
-  glow(ctx, C.accent2, 16);
-  ctx.fillStyle = F.state === 'fail' ? C.warn : C.accent2;
-  ctx.fillRect(px - size / 2, py, size, size); noGlow(ctx);
-  ctx.fillStyle = C.bg; ctx.fillRect(px + size * .08, py + size * .24, size * .15, size * .2);
-  if (F.state === 'run') {
-    const leg = Math.sin(F.runTime * 18) * size * .2;
-    ctx.strokeStyle = C.accent2; ctx.lineWidth = 2; ctx.beginPath();
-    ctx.moveTo(px - size * .2, gy); ctx.lineTo(px - size * .2 + leg, gy + 6);
-    ctx.moveTo(px + size * .2, gy); ctx.lineTo(px + size * .2 - leg, gy + 6); ctx.stroke();
-  }
-  ctx.textAlign = 'right'; ctx.textBaseline = 'top';
-  ctx.font = '600 13px "JetBrains Mono",monospace';
-  ctx.fillStyle = F.hold ? C.ice : C.accent2;
-  ctx.fillText(F.hold ? 'TIME FROZEN' : 'TIME RUNNING', w - 18, 22);
-  ctx.font = '500 11px "IBM Plex Sans KR",sans-serif'; ctx.fillStyle = C.fg2;
-  ctx.fillText('누르고 있기 = 시간 정지', w - 18, 44);
-  const progress = Math.max(0, Math.min(1, F.x / (F.goal - px)));
-  ctx.fillStyle = 'rgba(63,162,255,.2)'; ctx.fillRect(w * .3, h - 23, w * .4, 4);
-  ctx.fillStyle = C.accent2; ctx.fillRect(w * .3, h - 23, w * .4 * progress, 4);
-  if (F.state !== 'run') {
-    ctx.fillStyle = 'rgba(3,6,16,.72)'; ctx.fillRect(0, h * .26, w, h * .32);
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    const color = F.state === 'success' ? C.accent2 : C.warn;
-    ctx.font = '700 27px "Oxanium",sans-serif'; glow(ctx, color, 20);
-    ctx.fillStyle = color;
-    ctx.fillText(F.state === 'success' ? 'GOAL CLEAR' : 'RETRY', w / 2, h * .39); noGlow(ctx);
-    ctx.font = '500 12px "IBM Plex Sans KR",sans-serif'; ctx.fillStyle = C.fg2;
-    ctx.fillText('잠시 후 다시 시작합니다', w / 2, h * .49);
-  }
-}
-function tapFreeze(x, y) {
-  // 클릭 자체는 사용하지 않고, 누르는 동안만 시간을 멈춥니다.
-}
-
-/* ---------- CH 02 · MATH : 감 → 계산 ---------- */
-let M = null;
-const SPAWNS = [[0,-.9],[.9,0],[0,.9],[-.9,0]];
-function mGeom(w,h){
-  if(w/h >= 1.5){ const s = Math.min(h*.8, w*.48); return {s, cx:w*.34, cy:h*.52, wide:true}; }
-  const s = Math.min(w*.7, h*.6); return {s, cx:w*.5, cy:h*.42, wide:false};
-}
-function rotK(u,v,k){ for(let i=0;i<k;i++){ const t=u; u=-v; v=t; } return [u,v]; }
-function symTargets(base){ const out=[]; for(let k=0;k<4;k++) base.forEach(b=>{ const [u,v]=rotK(b.u,b.v,k); out.push({u,v,bw:k%2?b.bh:b.bw, bh:k%2?b.bw:b.bh}); }); return out; }
-function randBase(){ const b=[]; for(let i=0;i<3;i++) b.push({u:-.68+Math.random()*.5, v:-.68+Math.random()*.5, bw:.12+Math.random()*.1, bh:.08+Math.random()*.08}); return b; }
-function initMath(){ M = {phase:'rand', t:0, blds:[], trace:null}; newRound(); }
-function newRound(){
-  M.base = randBase(); M.phase = 'rand'; M.t = 0;
-  const sym = symTargets(M.base);
-  M.blds = sym.map((s,i)=>{ const prev = M.blds[i]; const ru = (Math.random()*1.5-.75), rv = (Math.random()*1.5-.75);
-    return {u:prev?prev.u:ru, v:prev?prev.v:rv, bw:prev?prev.bw:s.bw, bh:prev?prev.bh:s.bh, tu:ru, tv:rv, tbw:.1+Math.random()*.12, tbh:.08+Math.random()*.1, su:s.u, sv:s.v, sbw:s.bw, sbh:s.bh}; });
-}
-function stepMath(dt){
-  M.t += dt; const k = 1 - Math.pow(.004, dt);
-  const userMode = clock - lastTap < 9 && M.phase === 'user';
-  if(!userMode){
-    if(M.phase==='user'){ M.blds = M.blds.slice(0,12); newRound(); }
-    if(M.phase==='rand' && M.t > 3){ M.phase='apply'; M.t=0; M.blds.forEach(b=>{ b.tu=b.su; b.tv=b.sv; b.tbw=b.sbw; b.tbh=b.sbh; }); }
-    else if(M.phase==='apply' && M.t > 4){ newRound(); }
-  }
-  M.blds.forEach(b=>{ b.u += (b.tu-b.u)*k; b.v += (b.tv-b.v)*k; b.bw += (b.tbw-b.bw)*k; b.bh += (b.tbh-b.bh)*k; });
-  if(M.trace){ M.trace.t += dt; if(M.trace.t > 1.4) M.trace = null; }
-}
-function coverDist(){ return SPAWNS.map(([su,sv])=>{ let m = 9; M.blds.forEach(b=>{ const d = Math.hypot(b.u-su, b.v-sv); if(d<m) m=d; }); return m*100; }); }
-function drawMath(ctx,w,h){
-  bgGrid(ctx,w,h,28);
-  const G = mGeom(w,h), half = G.s/2, P = (u,v)=>[G.cx+u*half, G.cy+v*half];
-  glow(ctx, C.accent, 12); ctx.strokeStyle = C.accent; ctx.lineWidth = 1.6; ctx.strokeRect(G.cx-half, G.cy-half, G.s, G.s); noGlow(ctx);
-  ctx.strokeStyle = 'rgba(63,162,255,.18)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(G.cx-half,G.cy); ctx.lineTo(G.cx+half,G.cy); ctx.moveTo(G.cx,G.cy-half); ctx.lineTo(G.cx,G.cy+half); ctx.stroke();
-  const sym = M.phase !== 'rand';
-  const dists = coverDist();
-  SPAWNS.forEach(([su,sv],i)=>{
-    let nb = null, m = 9; M.blds.forEach(b=>{ const d=Math.hypot(b.u-su,b.v-sv); if(d<m){m=d;nb=b;} });
-    if(nb){ const [x1,y1]=P(su,sv), [x2,y2]=P(nb.u,nb.v); ctx.strokeStyle = TEAMS[i].c; ctx.globalAlpha=.45; ctx.setLineDash([3,4]); ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1; }
-  });
-  M.blds.forEach(b=>{ const [x,y] = P(b.u,b.v); const bw=b.bw*half, bh=b.bh*half;
-    ctx.fillStyle = sym ? 'rgba(111,211,255,.16)' : 'rgba(255,107,138,.12)'; ctx.fillRect(x-bw/2,y-bh/2,bw,bh);
-    ctx.strokeStyle = sym ? C.accent2 : 'rgba(255,107,138,.7)'; ctx.lineWidth = 1.2; ctx.strokeRect(x-bw/2+.5,y-bh/2+.5,bw-1,bh-1); });
-  SPAWNS.forEach(([su,sv],i)=>{ const [x,y]=P(su,sv); glow(ctx,TEAMS[i].c,12); ctx.fillStyle=TEAMS[i].c; ctx.beginPath(); ctx.arc(x,y,6,0,Math.PI*2); ctx.fill(); noGlow(ctx);
-    ctx.font='600 10px "JetBrains Mono", monospace'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle=C.bg; ctx.fillText(TEAMS[i].n,x,y+.5); });
-  if(M.trace){ const t = M.trace, R = Math.hypot(t.u,t.v)*half, a0 = Math.atan2(t.v,t.u);
-    ctx.strokeStyle = C.ice; ctx.globalAlpha = Math.max(0,1-t.t/1.4); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(G.cx,G.cy,R,a0,a0+Math.min(1,t.t/.8)*Math.PI*1.5); ctx.stroke(); ctx.globalAlpha = 1; }
-  ctx.font = '600 13px "JetBrains Mono", monospace'; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-  if(sym){ glow(ctx,C.accent2,10); ctx.fillStyle = C.accent2; ctx.fillText('(x, y) → (−y, x)', G.cx, G.cy-half-10); noGlow(ctx); }
-  else { ctx.fillStyle = C.warn; ctx.fillText('감으로 배치', G.cx, G.cy-half-10); }
-  const dev = Math.max(...dists) - Math.min(...dists), mx = Math.max(...dists, 1);
-  if(G.wide){
-    const x0 = w*.66, bwid = w*.26; let y = h*.24;
-    hudText(ctx, [['팀별 엄폐까지 거리', C.fg2]], x0, y, 'left'); y += 26;
-    dists.forEach((d,i)=>{ ctx.fillStyle = 'rgba(63,162,255,.12)'; ctx.fillRect(x0+18, y, bwid, 10); glow(ctx,TEAMS[i].c,8); ctx.fillStyle = TEAMS[i].c; ctx.fillRect(x0+18, y, bwid*d/mx, 10); noGlow(ctx);
-      hudText(ctx, [[TEAMS[i].n, TEAMS[i].c]], x0, y-3, 'left'); hudText(ctx, [[d.toFixed(1)]], x0+18+bwid, y+13, 'right'); y += 34; });
-    ctx.font = '700 22px "Oxanium", sans-serif'; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
-    const ok = dev < 1; glow(ctx, ok?C.accent2:C.warn, 12); ctx.fillStyle = ok?C.accent2:C.warn; ctx.fillText('편차 '+dev.toFixed(1)+(ok?'  → 공정':''), x0, y+22); noGlow(ctx);
-  } else {
-    const y0 = h*.82, colw = w*.8/4, x0 = w*.1;
-    dists.forEach((d,i)=>{ const x = x0 + i*colw; ctx.fillStyle='rgba(63,162,255,.12)'; ctx.fillRect(x+4, y0, colw-14, 6); ctx.fillStyle=TEAMS[i].c; ctx.fillRect(x+4, y0, (colw-14)*d/mx, 6); hudText(ctx, [[TEAMS[i].n+' '+d.toFixed(0), TEAMS[i].c]], x+4, y0+10, 'left'); });
-    const ok = dev < 1; ctx.font='700 14px "Oxanium", sans-serif'; ctx.textAlign='center'; ctx.textBaseline='alphabetic'; ctx.fillStyle = ok?C.accent2:C.warn; ctx.fillText('편차 '+dev.toFixed(1)+(ok?' → 공정':''), w/2, y0-10);
-  }
-}
-function tapMath(x,y){
-  const G = mGeom(SW,SH), half = G.s/2, u = (x-G.cx)/half, v = (y-G.cy)/half;
-  if(Math.abs(u) > .95 || Math.abs(v) > .95) return;
-  if(M.phase !== 'user'){ M.phase = 'user'; M.blds.forEach(b=>{ b.tu=b.su; b.tv=b.sv; b.tbw=b.sbw; b.tbh=b.sbh; }); }
-  const base = {u, v, bw:.13, bh:.09};
-  symTargets([base]).forEach((s,k)=>{ const [ou,ov] = rotK(u,v,0); M.blds.push({u:ou, v:ov, bw:.02, bh:.02, tu:s.u, tv:s.v, tbw:s.bw, tbh:s.bh, su:s.u, sv:s.v, sbw:s.bw, sbh:s.bh}); });
-  if(M.blds.length > 36) M.blds.splice(12, 4);
-  M.trace = {u, v, t:0};
-}
-
-/* ---------- CH 03 · PLAYTEST : 하나씩 넣고 직접 확인 ---------- */
-
-/* ---------- CH 03 · PLAYTEST : 코요테 타임 ---------- */
-
-let P = null;
-
-function pGeom(w, h) {
-  return {
-    px: w * 0.28,
-    gy: h * 0.71,
-    cs: Math.min(w, h) * 0.065,
-    speed: w * 0.24,
-    gap: w * 0.18,
-    gravity: h * 3.1,
-    jump: h * 1.35,
-    coyote: 0.14
-  };
-}
-
-function initPlay(w, h) {
-  P = {
-    test: 0,
-    edge: 0,
-    y: 0,
-    vy: 0,
-    grounded: true,
-    lastGround: 0,
-    state: 'run',
-    stateT: 0,
-    jumped: false,
-    result: ['', ''],
-    floats: []
-  };
-  resetCoyote(w);
-}
-
-function resetCoyote(w) {
-  P.edge = w * 0.78;
-  P.y = 0;
-  P.vy = 0;
-  P.grounded = true;
-  P.lastGround = clock;
-  P.state = 'run';
-  P.stateT = 0;
-  P.jumped = false;
-  P.floats = [];
-}
-
-function advanceCoyote(w) {
-  resetCoyote(w);
-}
-
-function act() {
-  if (P.state !== 'run') {
-    if (P.stateT > 0.25) advanceCoyote(SW);
-    return;
-  }
-
-  if (P.jumped) return;
-
-  const G = pGeom(SW, SH);
-  const enabled = P.test === 1;
-
-  const canJump = P.grounded ||
-    (enabled && clock - P.lastGround <= G.coyote);
-
-  if (canJump) {
-    P.vy = G.jump;
-    P.y = Math.max(0, P.y);
-    P.grounded = false;
-    P.jumped = true;
-
-    P.floats.push({
-      x: G.px,
-      y: G.gy - G.cs - 18,
-      txt: 'JUMP',
-      c: C.accent2,
-      t: 0
-    });
-  } else {
-    P.floats.push({
-      x: G.px,
-      y: G.gy - G.cs - 18,
-      txt: '점프 입력 무시',
-      c: C.warn,
-      t: 0
-    });
-  }
-}
-
-function stepPlay(dt, w, h) {
-  const G = pGeom(w, h);
-
-  if (P.state !== 'run') {
-    P.stateT += dt;
-
-    if (P.stateT > 2.1) {
-      advanceCoyote(w);
-    }
-    return;
-  }
-
-  P.edge -= G.speed * dt;
-
-  const right = P.edge + G.gap;
-  const onPlatform = G.px <= P.edge || G.px >= right;
-
-  if (P.grounded && !onPlatform) {
-    P.grounded = false;
-    P.lastGround = clock;
-  }
-
-  if (!P.grounded) {
-    const prevY = P.y;
-
-    P.vy -= G.gravity * dt;
-    P.y += P.vy * dt;
-
-    if (
-      G.px >= right &&
-      P.vy <= 0 &&
-      prevY >= 0 &&
-      P.y <= 0
-    ) {
-      P.y = 0;
-      P.vy = 0;
-      P.grounded = true;
-      P.lastGround = clock;
-    }
-  }
-
-  if (P.grounded && G.px >= right) {
-    P.state = 'success';
-    P.stateT = 0;
-    P.result[P.test] = '성공';
-  } else if (P.y < -h * 0.28) {
-    P.state = 'fail';
-    P.stateT = 0;
-    P.result[P.test] = '실패';
-  }
-}
-
-function drawPlay(ctx, w, h, dt) {
-  bgGrid(ctx, w, h, 28);
-
-  const G = pGeom(w, h);
-  const right = P.edge + G.gap;
-
-  const testName = P.test === 0
-    ? 'TEST A · 일반 점프'
-    : 'TEST B · 코요테 타임';
-
-  function platform(x1, x2) {
-    if (x2 <= x1) return;
-
-    glow(ctx, C.accent, 9);
-    ctx.strokeStyle = C.accent;
-    ctx.lineWidth = 2;
-
-    ctx.beginPath();
-    ctx.moveTo(x1, G.gy);
-    ctx.lineTo(x2, G.gy);
-    ctx.stroke();
-    noGlow(ctx);
-
-    ctx.fillStyle = 'rgba(63,162,255,.07)';
-    ctx.fillRect(x1, G.gy, x2 - x1, h - G.gy);
-  }
-
-  platform(0, Math.max(0, Math.min(w, P.edge)));
-  platform(Math.max(0, Math.min(w, right)), w);
-
-  ctx.fillStyle = 'rgba(255,107,138,.10)';
-  ctx.fillRect(
-    Math.max(0, P.edge),
-    G.gy,
-    Math.max(0, Math.min(w, right) - Math.max(0, P.edge)),
-    h - G.gy
-  );
-
-  const cy = G.gy - G.cs - P.y;
-  const falling = P.state === 'fail';
-
-  glow(ctx, falling ? C.warn : C.accent2, 12);
-  ctx.fillStyle = falling ? C.warn : C.accent2;
-
-  ctx.fillRect(
-    G.px - G.cs / 2,
-    cy,
-    G.cs,
-    G.cs
-  );
-
-  noGlow(ctx);
-
-  // 캐릭터 눈
-  ctx.fillStyle = C.bg;
-  ctx.fillRect(
-    G.px + G.cs * 0.07,
-    cy + G.cs * 0.2,
-    G.cs * 0.16,
-    G.cs * 0.16
-  );
-
-  // 안내 UI
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'top';
-
-  ctx.font = '700 13px "JetBrains Mono", monospace';
-  ctx.fillStyle = C.ice;
-  ctx.fillText(testName, 18, 55);
-
-  ctx.font = '500 11px "IBM Plex Sans KR", sans-serif';
-  ctx.fillStyle = C.fg2;
-
-  
-ctx.fillText(
-  P.test === 0
-    ? '발판을 벗어나면 점프 불가'
-    : '발판을 벗어난 후 0.14초까지 점프 가능',
-  18, 78
-);
-
-ctx.fillText('화면 클릭 = 점프', 18, 97);
-
-
-  const remaining = Math.max(
-    0,
-    G.coyote - (clock - P.lastGround)
-  );
-
-  if (
-    P.test === 1 &&
-    !P.grounded &&
-    !P.jumped &&
-    remaining > 0
-  ) {
-    ctx.fillStyle = C.accent2;
-    ctx.fillText(
-      'COYOTE WINDOW ' +
-      (remaining * 1000).toFixed(0) + 'ms',
-      18, 116
-    );
-  }
-
-  ctx.textAlign = 'right';
-  ctx.font = '500 11px "JetBrains Mono", monospace';
-
-  ctx.fillStyle = P.test === 0 ? C.accent2 : C.fg2;
-  ctx.fillText('A ' + (P.result[0] || '대기'), w - 18, 18);
-
-  ctx.fillStyle = P.test === 1 ? C.accent2 : C.fg2;
-  ctx.fillText('B ' + (P.result[1] || '대기'), w - 18, 36);
-
-  if (P.state !== 'run') {
-    const success = P.state === 'success';
-
-    ctx.font = '700 26px "Oxanium", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-
-    glow(ctx, success ? C.accent2 : C.warn, 15);
-
-    ctx.fillStyle = success ? C.accent2 : C.warn;
-    ctx.fillText(
-      success ? 'LANDING OK' : 'FALL · RETRY',
-      w / 2,
-      h * 0.38
-    );
-
-    noGlow(ctx);
-
-    ctx.font = '500 12px "IBM Plex Sans KR", sans-serif';
-    ctx.fillStyle = C.fg2;
-
-    ctx.fillText(
-      '잠시 후 다시 시작 · 클릭하면 바로 재시작',
-      w / 2,
-      h * 0.46
-    );
-  }
-
-  floatsDraw(ctx, P.floats, dt);
-}
-
-
-/* PLAYTEST 버튼 조작 */
-
-const playControls = document.getElementById('playControls');
-
-function selectPlayTest(test) {
-  P.test = test;
-  resetCoyote(SW);
-
-  document.querySelectorAll('.play-mode').forEach(btn => {
-    const selected = Number(btn.dataset.test) === test;
-    btn.classList.toggle('active', selected);
-    btn.setAttribute('aria-pressed', String(selected));
-  });
-}
-
-document.querySelectorAll('.play-mode').forEach(btn => {
-  btn.addEventListener('click', () => {
-    selectPlayTest(Number(btn.dataset.test));
-    if (reduce) drawFrame(0);
-  });
-});
-
-document.getElementById('playRetry').addEventListener('click', () => {
-  resetCoyote(SW);
-  if (reduce) drawFrame(0);
-});
-
-
-/* ---------- 공통 ---------- */
-
-function resetScene() {
-  const f = fitCanvas(screen);
-  SW = f.w;
-  SH = f.h;
-  initFreeze(SW, SH);
-  initMath();
-  // 화면 크기가 바뀌어도 선택한 테스트(A/B)와 결과 유지
-  const prevPlay = P;
-  initPlay(SW, SH);
-  if (prevPlay) {
-    P.test = prevPlay.test;
-    P.result = prevPlay.result;
-  }
-}
-
-
-function setMode(m, byUser) {
-  stopFreeze();
-  mode = m;
-  modeTime = 0;
-
-
-  if (byUser) userPicked = true;
-
-  document.querySelectorAll('.ch-card').forEach(b => {
-    b.setAttribute(
-      'aria-pressed',
-      String(+b.dataset.mode === m)
-    );
-  });
-
-  tagEl.textContent = MODES[m].tag;
-  capEl.textContent = MODES[m].cap;
-
-  // PLAYTEST에서만 버튼 표시
-  playControls.hidden = m !== 2;
-
-  if (m === 2) {
-    selectPlayTest(P.test);
-  }
-
-  if (reduce) drawFrame(0);
-}
-
-document.getElementById('channels').addEventListener('click', e => {
-  const b = e.target.closest('.ch-card');
-
-  if (b) {
-    setMode(+b.dataset.mode, true);
-  }
-});
-
-function localXY(e) {
-  const r = screen.getBoundingClientRect();
-
-  return {
-    x: (e.clientX - r.left) * (SW / r.width),
-    y: (e.clientY - r.top) * (SH / r.height)
-  };
-}
-
-screen.addEventListener('click', e => {
-  const p = localXY(e);
-
-  userPicked = true;
-  lastTap = clock;
-
-  if (mode === 0) {
-    tapMath(p.x, p.y);
-  } else if (mode === 1) {
-    tapFreeze(p.x, p.y);
-  } else {
-    act();
-  }
-
-  if (reduce) drawFrame(0);
-});
-
-// SIMPLICITY: 화면을 누르고 있는 동안 시간 정지
-screen.addEventListener('pointerdown', e => {
-  if (mode !== 1) return;
-  screen.setPointerCapture(e.pointerId);
-  startFreeze();
-});
-window.addEventListener('pointerup', stopFreeze);
-screen.addEventListener('pointercancel', stopFreeze);
-window.addEventListener('blur', stopFreeze);
-
-zone.addEventListener('pointermove', e => {
-  if (reduce || e.pointerType !== 'mouse') return;
-
-  const r = zone.getBoundingClientRect();
-
-  zone.style.setProperty(
-    '--tx',
-    ((e.clientX - r.left) / r.width - .5).toFixed(3)
-  );
-
-  zone.style.setProperty(
-    '--ty',
-    ((e.clientY - r.top) / r.height - .5).toFixed(3)
-  );
-});
-
-function drawFrame(dt){
-  const ctx = screen.getContext('2d'), w = SW, h = SH;
-  if(mode===0){ if(dt) stepMath(dt); drawMath(ctx,w,h); }
-  else if(mode===1){ if(dt) stepFreeze(dt,w,h); drawFreeze(ctx,w,h,dt); }
-  else { if(dt) stepPlay(dt,w,h); drawPlay(ctx,w,h,dt); }
-}
-let last = performance.now(), visible = true;
-new IntersectionObserver(es=>{ visible = es[0].isIntersecting; }).observe(screen);
-function loop(now){
-  requestAnimationFrame(loop);
-  const dt = Math.min(.05,(now-last)/1000); last = now;
-  if(!visible || document.hidden) return;
-  clock += dt; modeTime += dt;
-  const DUR = 12;
-  if(!userPicked){ const bar = document.querySelector('.ch-card[aria-pressed="true"] .ch-bar i'); if(bar) bar.style.width = Math.min(100, modeTime/DUR*100)+'%'; if(modeTime > DUR) setMode((mode+1)%3, false); }
-  else document.querySelectorAll('.ch-bar i').forEach(i=>i.style.width='0');
-  drawFrame(dt);
-}
-new ResizeObserver(()=>{ resetScene(); if(reduce) drawFrame(0); }).observe(screen);
-resetScene(); setMode(0,false);
-if(reduce){
-  for(let i=0;i<120;i++){ clock += 1/30; stepFreeze(1/30,SW,SH); }
-  drawFrame(0);
-} else { requestAnimationFrame(loop); }
-
-/* =========================================================
    PAGE CONTENT
    ========================================================= */
-document.getElementById('steps').innerHTML = SITE.workflow.map((s,i)=>`<li class="step"><span class="step-n">0${i+1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><span class="out">${esc(s.out)}</span></li>`).join('');
-document.querySelectorAll('[data-count]').forEach(el=>el.textContent = SITE.projects.length);
-document.getElementById('handle').textContent = SITE.instagram.handle;
+document.getElementById('awardList').innerHTML = SITE.awards.map(a=>{
+  const body = `<b>${esc(a.title)}</b><span>${esc(a.text)}</span><time>${esc(a.date)}</time>`;
+  return `<li>${a.open ? `<button type="button" data-open="${esc(a.open)}">${body}<i>프로젝트 보기</i></button>` : `<div>${body}</div>`}</li>`;
+}).join('');
+document.getElementById('activityList').innerHTML = SITE.activities.map(a=>`<li><time>${esc(a.date)}</time><b>${esc(a.title)}</b><span>${esc(a.text)}</span></li>`).join('');
+document.getElementById('orgs').innerHTML = SITE.orgs.map(o=>`<li><i><img src="${esc(o.logo)}" alt=""></i><span>${esc(o.name)}</span></li>`).join('');
+// 배너에 떨어지는 꽃잎 (움직임 줄이기 설정이면 안 나옴)
+(() => {
+  const cv = document.getElementById('petals'), ctx = cv.getContext('2d');
+  if (reduce) return;
+  let w, h, list = [], seen = true, prev = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const make = any => ({ x: rnd(0, w * 1.15), y: any ? rnd(-20, h * .8) : -20, s: rnd(3, 7.5), v: rnd(16, 34), a: rnd(0, 6.3), r: rnd(-.9, .9), o: rnd(.45, .95) });
+  const size = () => {
+    const d = Math.min(devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight;
+    cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    list = Array.from({ length: w < 700 ? 12 : 26 }, () => make(true));
+  };
+  const tick = now => {
+    requestAnimationFrame(tick);
+    const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+    if (!seen || document.hidden) return;
+    ctx.clearRect(0, 0, w, h);
+    list.forEach((p, i) => {
+      p.y += p.v * dt; p.x -= p.v * .75 * dt; p.a += p.r * dt;
+      if (p.y > h || p.x < -20) { list[i] = make(false); return; }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.scale(1, .45 + .4 * Math.abs(Math.sin(p.a * 1.7)));
+      ctx.globalAlpha = p.o * Math.min(1, (h - p.y) / (h * .45));
+      ctx.fillStyle = '#f3a3ea'; ctx.beginPath(); ctx.moveTo(-p.s, 0); ctx.quadraticCurveTo(0, -p.s, p.s, 0); ctx.quadraticCurveTo(0, p.s * .8, -p.s, 0); ctx.fill(); ctx.restore();
+    });
+  };
+  new ResizeObserver(size).observe(cv); new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; }).observe(cv);
+  size(); requestAnimationFrame(tick);
+})();
+document.getElementById('meInsta').href = SITE.instagram.url;
 document.getElementById('addr').textContent = SITE.email;
-document.getElementById('igLink').href = SITE.instagram.url;
 
   const grid = document.getElementById('grid');
 
+// tile: 카드에 보일 짧은 제목·설명·사진·영상 (없으면 title / status / 첫 번째 사진 사용)
 grid.innerHTML = [...SITE.projects]
-  .sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
-  .map((p, i) => `
-  <button class="card" type="button" data-id="${p.id}" data-cat="${p.cat}">
-    <span class="thumb">
-  ${p.images?.length
-      ? `<img src="${esc(p.images[0])}"
-         alt="${esc(p.title)}"
-         style="width:100%;height:100%;object-fit:cover;display:block;">`
-      : `<canvas data-scene="${esc(p.scene ?? '')}" data-seed="${i + 3}"></canvas>`
-    }
-  ${p.live ? '<span class="live">DEV</span>' : ''}
-  <span class="badge">${esc(p.engine.split(' · ')[0])}</span>
-</span>
-
-<span class="card-body"><span class="mini-av" aria-hidden="true">
-  <img src="images/emblem0.png" alt="">
-</span><span><span class="ct">${esc(p.title)}</span><span class="meta">${esc(p.status)}</span></span></span>
-
-  </button>`).join('');
+  .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (a.order ?? 999) - (b.order ?? 999))
+  .map((p, i) => {
+    const t = p.tile ?? {}, name = t.title ?? p.title, img = t.img ?? p.images?.[0];
+    const media = t.video
+      ? `<video id="heroVideo" src="${esc(t.video)}" poster="${esc(img ?? '')}" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>`
+      : img ? `<img src="${esc(img)}" alt="">`
+      : `<canvas data-scene="${esc(p.scene ?? '')}" data-seed="${i + 3}"></canvas>`;
+    return `<button class="card shot" type="button" data-id="${esc(p.id)}" data-cat="${esc(p.cat)}">${media}<span class="shot-cap"><b>${esc(name)}</b><span>${esc(t.note ?? p.status)}</span></span></button>`;
+  }).join('');
   function paintThumbs() { grid.querySelectorAll('canvas').forEach(cv => { if (cv.offsetParent) drawStatic(cv, cv.dataset.scene, +cv.dataset.seed); }); }
   new ResizeObserver(paintThumbs).observe(grid);
   if (document.fonts) document.fonts.ready.then(paintThumbs);
@@ -2169,9 +1599,9 @@ grid.innerHTML = [...SITE.projects]
   let currentTab = 'all';
   let currentPage = 1;
 
-  // 모바일 5개, PC 9개
+  // 한 페이지에 보여줄 개수
   function getPageSize() {
-    return window.innerWidth <= 560 ? 5 : 9;
+    return 10;
   }
 
   // 현재 페이지 표시
@@ -2246,6 +1676,7 @@ grid.innerHTML = [...SITE.projects]
   function setTab(tab) {
 
     currentTab = tab;
+    grid.classList.toggle('all', tab === 'all');
     currentPage = 1;
 
     tabs.querySelectorAll('.tab').forEach(button => {
@@ -2427,21 +1858,20 @@ function openWatch(id){
 }
 function closeWatch(){ const v = document.getElementById('galleryVideo'); v.pause(); v.removeAttribute('src'); v.load(); v.style.display = 'none'; watch.hidden = true; document.querySelector('main').inert = false; document.getElementById('nav').inert = false; document.documentElement.style.overflow = ''; if(lastFocus) lastFocus.focus(); }
 grid.addEventListener('click', e=>{ const c = e.target.closest('.card'); if(c) openWatch(c.dataset.id); });
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click', ()=>openWatch(b.dataset.open)));
+// 첫 화면 영상: 보일 때만 재생, 상세창이 열리면 정지
+const heroVideo = document.getElementById('heroVideo');
+if (heroVideo) {
+let heroSeen = false;
+const syncHero = ()=>{ if(!reduce && heroSeen && watch.hidden) heroVideo.play().catch(()=>{}); else heroVideo.pause(); };
+new IntersectionObserver(es=>{ heroSeen = es[es.length-1].isIntersecting; syncHero(); }).observe(heroVideo);
+new MutationObserver(syncHero).observe(watch,{attributes:true,attributeFilter:['hidden']});
+}
 document.getElementById('wClose').addEventListener('click', closeWatch);
 watch.addEventListener('click', e=>{ if(e.target===watch) closeWatch(); });
 document.addEventListener('keydown', e=>{ if(!watch.hidden && e.key==='Escape') closeWatch(); });
 
 /* Keyboard parity for existing interactions. */
-screen.addEventListener('keydown', e => {
-  if (!['Enter', ' '].includes(e.key)) return;
-  e.preventDefault(); if (e.repeat) return; userPicked = true;
-  if (mode === 0) tapMath(SW / 2, SH / 2);
-  else if (mode === 1) startFreeze();
-  else act();
-  if (reduce) drawFrame(0);
-});
-screen.addEventListener('keyup', e => { if (['Enter', ' '].includes(e.key)) stopFreeze(); });
-screen.addEventListener('blur', stopFreeze);
 tabs.addEventListener('keydown', e => {
   const buttons = [...tabs.querySelectorAll('.tab')];
   const current = buttons.indexOf(document.activeElement);
@@ -2468,8 +1898,8 @@ const onScroll = ()=>nav.classList.toggle('scrolled', scrollY > 20); addEventLis
 const copyBtn = document.getElementById('copy');
 copyBtn.addEventListener('click', ()=>{
   const el = document.getElementById('addr');
-  // 클립보드가 막힌 환경: 주소가 숨겨져 있으니 버튼에 직접 보여줌
-  const sel = ()=>{ copyBtn.textContent = el.textContent.trim(); setTimeout(()=>copyBtn.textContent='이메일 복사',4000); };
+// 클립보드가 막힌 환경: 주소를 화면에 보여줌
+  const sel = ()=>{ el.hidden = false; };
   try{ navigator.clipboard.writeText(el.textContent.trim()).then(()=>{ copyBtn.textContent='복사됨'; setTimeout(()=>copyBtn.textContent='이메일 복사',1600); }, sel); }catch(err){ sel(); }
 });
 })();

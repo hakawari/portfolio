@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".2" r=".95"><stop offset="0" stop-color="#3d4a63"/><stop offset=".5" stop-color="#1a2233"/><stop offset="1" stop-color="#0a0d14"/></radialGradient>
+    <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d6cd"/></linearGradient>
+    <clipPath id="c"><circle cx="60" cy="60" r="60"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="120" height="120" fill="url(#bg)"/>
+    <g fill="#fff"><circle cx="54.9" cy="66.5" r="0.5" opacity="0.65"/><circle cx="98.3" cy="26.5" r="0.8" opacity="0.66"/><circle cx="72.3" cy="26.1" r="0.5" opacity="0.57"/><circle cx="15.8" cy="93.4" r="0.8" opacity="0.75"/><circle cx="70.3" cy="48.8" r="0.5" opacity="0.76"/><circle cx="72.5" cy="23.0" r="0.4" opacity="0.86"/><circle cx="12.8" cy="9.9" r="0.4" opacity="0.73"/><circle cx="90.0" cy="41.2" r="0.8" opacity="0.86"/><circle cx="62.1" cy="75.2" r="0.5" opacity="0.40"/><circle cx="15.2" cy="76.7" r="0.5" opacity="0.95"/><circle cx="113.5" cy="96.7" r="0.8" opacity="0.54"/><circle cx="87.9" cy="61.4" r="0.4" opacity="0.44"/><circle cx="88.8" cy="49.2" r="0.5" opacity="0.61"/><circle cx="109.5" cy="97.5" r="0.4" opacity="0.52"/><circle cx="106.1" cy="11.7" r="0.5" opacity="0.94"/><circle cx="48.9" cy="13.9" r="0.8" opacity="0.51"/><circle cx="78.9" cy="42.4" r="0.5" opacity="0.58"/><circle cx="110.1" cy="87.9" r="0.4" opacity="0.47"/><circle cx="82.4" cy="7.2" r="0.5" opacity="0.84"/><circle cx="25.2" cy="66.4" r="0.5" opacity="0.68"/><circle cx="112.4" cy="89.1" r="0.5" opacity="0.75"/><circle cx="18.6" cy="51.4" r="0.4" opacity="0.40"/><circle cx="99.3" cy="111.3" r="0.8" opacity="0.57"/><circle cx="101.6" cy="28.8" r="0.5" opacity="0.95"/><circle cx="71.0" cy="68.3" r="0.4" opacity="0.94"/><circle cx="29.0" cy="33.9" r="0.8" opacity="0.58"/></g>
+  </g>
+  <g transform="translate(60 61.4) scale(.92) translate(-60 -61)">
+    <!-- 어깨 버튼 -->
+    <path d="M30 27C31 21 34 19 39 19H43C47 19 49 21 49 26ZM90 27C89 21 86 19 81 19H77C73 19 71 21 71 26Z" fill="#8d8a82"/>
+    <!-- H 모양 몸체 -->
+    <path d="M60 43L55 43C52 43 51 41 51 38L51 33C51 28 47 25 42 25L35 25C28 25 24 29 22 36C18 51 14 69 14 82C14 91 19 97 27 97C34 97 38 93 41 87L46 78C48 74.5 50 73 54 73L60 73L66 73C70 73 72 74.5 74 78L79 87C82 93 86 97 93 97C101 97 106 91 106 82C106 69 102 51 98 36C96 29 92 25 85 25L78 25C73 25 69 28 69 33L69 38C69 41 68 43 65 43L60 43Z" transform="translate(0 3)" fill="#8d8a82"/>
+    <path d="M60 43L55 43C52 43 51 41 51 38L51 33C51 28 47 25 42 25L35 25C28 25 24 29 22 36C18 51 14 69 14 82C14 91 19 97 27 97C34 97 38 93 41 87L46 78C48 74.5 50 73 54 73L60 73L66 73C70 73 72 74.5 74 78L79 87C82 93 86 97 93 97C101 97 106 91 106 82C106 69 102 51 98 36C96 29 92 25 85 25L78 25C73 25 69 28 69 33L69 38C69 41 68 43 65 43L60 43Z" fill="url(#bd)" stroke="#ffffff" stroke-width="1.4"/>
+    <!-- 십자키 -->
+    <path d="M32.500 43.500a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V49.500H45.500a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H39.500V62.500a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V56.500H26.500a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2H32.500Z" fill="#1d2433"/>
+    <!-- 버튼 + 별 -->
+    <g fill="#5d6a80"><circle cx="82" cy="43.500" r="4.300"/><circle cx="72.500" cy="53" r="4.300"/><circle cx="82" cy="62.500" r="4.300"/></g>
+    <path d="M91.5 45C92.46 50.60 93.90 52.04 99.5 53C93.90 53.96 92.46 55.40 91.5 61C90.54 55.40 89.10 53.96 83.5 53C89.10 52.04 90.54 50.60 91.5 45Z" fill="#f2a93b"/>
+    <!-- 가운데 버튼 -->
+    <path d="M54.500 56.500h4M61.500 56.500h4" stroke="#5d6a80" stroke-width="2.600" stroke-linecap="round"/>
+  </g>
+</svg>
