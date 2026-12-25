@@ -633,7 +633,9 @@ html:has(.org-box[open]){overflow:hidden}
 @keyframes twinkle{50%{opacity:.3}}@keyframes glow{from{opacity:.35}}
 @keyframes shoot{0%{opacity:0;translate:0 0}1%{opacity:1}7%{opacity:0;translate:-340px 212px}100%{opacity:0;translate:-340px 212px}}
 @keyframes float{from{translate:0 -9px}to{translate:-8px 11px}}}
-@media(max-width:1080px){.me-info{flex-wrap:wrap}.me-links{flex-basis:100%}}
+.me-links{position:relative}
+.me-contact{position:absolute;left:4px;bottom:calc(100% + 9px);font-size:15px;font-weight:600;line-height:1.3;color:#fff;text-shadow:0 1px 12px #0b0b0f}
+@media(max-width:1080px){.me-info{flex-wrap:wrap}.me-links{flex-basis:100%}.me-info>.me-links{margin-top:26px}}
 @media(max-width:900px){.act-list li::before{height:auto;width:1px}.act-list li::after{top:5px;left:-1px}}
 @media(max-width:680px){
   body{background-size:auto 100%}
@@ -681,7 +683,7 @@ html:has(.org-box[open]){overflow:hidden}
       <div class="me-info">
         <p><b>성결대학교 미디어소프트웨어학과 25학번</b><br>Unreal Engine 5, Unity, MapleStory Worlds</p>
         <ul class="orgs" id="orgs" aria-label="소속"></ul>
-        <p class="me-links"><a id="meInsta" href="#" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/@hakawari" target="_blank" rel="noopener noreferrer">YouTube</a><button type="button" id="copy">이메일 복사</button></p>
+        <p class="me-links"><span class="me-contact">Contact</span><a id="meInsta" href="#" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/@hakawari" target="_blank" rel="noopener noreferrer">YouTube</a><button type="button" id="copy">이메일 복사</button></p>
         <p id="addr" hidden></p>
       </div>
     </div>
