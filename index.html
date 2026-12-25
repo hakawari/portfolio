@@ -495,7 +495,7 @@ footer{padding-block:28px 40px;color:var(--dim);font-size:12px}
 
 
 /* 활동 */
-.act-list{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.act-list{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .act-list li{--c:#8b8e99;position:relative;padding:30px 24px 0 0}
 .act-list li::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--c)}
 .act-list li::after{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--c)}
@@ -628,7 +628,7 @@ html:has(.org-box[open]){overflow:hidden}
 .fly{position:absolute;z-index:0;pointer-events:none;filter:drop-shadow(0 0 16px #a98bff99)}
 .f1{width:92px;right:max(2.5vw,calc(50% - 690px));top:47%;transform:rotate(14deg)}
 .f2{width:58px;left:max(1.5vw,calc(50% - 680px));top:59%;transform:rotate(-24deg) scaleX(-1);opacity:.85}
-.f3{width:112px;right:max(6vw,calc(50% - 560px));bottom:clamp(230px,27vw,470px);transform:rotate(-8deg)}
+.f3{width:112px;right:max(6vw,calc(50% - 560px));bottom:clamp(190px,23.5vw,420px);transform:rotate(-8deg)}
 @media(prefers-reduced-motion:no-preference){.fly{animation:float 7s ease-in-out infinite alternate}.f2{animation-duration:9s}.f3{animation-duration:8s}.constel path:not(.ln){animation:twinkle 3.6s ease-in-out var(--d) infinite}.shoot{animation:shoot 11s linear 2s infinite}.s2{animation-duration:17s;animation-delay:7s}.end-scene::after{animation:glow 5s ease-in-out infinite alternate}
 @keyframes twinkle{50%{opacity:.3}}@keyframes glow{from{opacity:.35}}
 @keyframes shoot{0%{opacity:0;translate:0 0}1%{opacity:1}7%{opacity:0;translate:-340px 212px}100%{opacity:0;translate:-340px 212px}}
@@ -779,8 +779,10 @@ const SITE = {
   /* 오래된 순서 */
   activities: [
     { date: '2026.06.29', title: '성결대학교 게임잼', text: '6월 29일 ~ 7월 2일' },
+    { date: '2026.10.30', title: '현직자 멘토링 참가', text: 'SNUGDC 기획·프로그래밍 멘토링' },
     { date: '2026.11.07', title: 'UNICODE 27 참가', text: 'UNIDEV 게임 개발자 컨퍼런스' },
-    { date: '2026.11.13', title: '넥슨 사옥 방문 행사', text: 'UNIDEV 넥슨코리아 판교 본사' }
+    { date: '2026.11.13', title: '넥슨 사옥 방문 행사', text: 'UNIDEV 넥슨코리아 판교 본사' },
+    { date: '2026.12.19', title: '비버롹스 2026 관람', text: '스마일게이트 인디게임 축제' }
   ],
   projects: [
 
